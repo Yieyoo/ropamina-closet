@@ -88,7 +88,7 @@
       <div class="hero__panel">
         <h1 class="hero__title display">HOLA.<span class="sr-only"> Ropamina, showroom de moda preloved en Letrán Valle, Ciudad de México.</span></h1>
         <p class="hero__lead">Somos un showroom de ropa preloved para mujer en Letrán Valle. Trae lo que ya no usas y llévate lo que sí.</p>
-        <div class="hero__actions">
+        <div class="actions hero__actions">
           <a class="btn btn--dark btn--lg" href="#cita">Agenda tu cita</a>
           <a class="link" href="#como-funciona">Cómo funciona el intercambio</a>
         </div>
@@ -105,89 +105,105 @@
     </section>
 
     <!-- 2. Presentación -->
-    <section class="intro container" id="nosotras" aria-labelledby="nosotras-titulo">
-      <h2 class="sr-only" id="nosotras-titulo">Nosotras</h2>
-      <p class="intro__statement display">Ropamina es un clóset compartido. La ropa que ya no usas se convierte en puntos, y los puntos en la prenda que sí te vas a poner.</p>
-      <ul class="facts">
-        <li>30.8 mil personas nos siguen en Instagram</li>
-        <li>Sucursales en CDMX y Puebla</li>
-        <li>Ropa, zapatos, bolsas y accesorios de mujer</li>
-        <li>Todas las tallas y temporadas</li>
-        <li><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Ropamina+closet,+Cuicuilco+38,+Letr%C3%A1n+Valle,+Ciudad+de+M%C3%A9xico" target="_blank" rel="noopener">Lee nuestras opiniones en Google</a></li>
-      </ul>
-      <figure class="intro__media photo">
-        <img src="img/fotos/percheros-ventanal-720.webp" srcset="img/fotos/percheros-ventanal-480.webp 480w, img/fotos/percheros-ventanal-720.webp 720w" sizes="(min-width: 980px) 38vw, 100vw" width="720" height="896" loading="lazy" alt="Percheros con abrigos de temporada junto al ventanal del showroom">
-      </figure>
-      <div class="intro__text">
-        <p>Cada prenda que llega al showroom ya tuvo una vida. La revisamos, la acomodamos por talla y la dejamos lista para la siguiente.</p>
-        <p>Llevamos dos años armando una comunidad que prefiere piezas únicas a la ropa de una sola temporada.</p>
-        <!-- PENDIENTE: historia de la fundadora y su foto. -->
+    <section class="section intro" id="nosotras" aria-labelledby="nosotras-titulo">
+      <div class="container grid">
+        <h2 class="sr-only" id="nosotras-titulo">Nosotras</h2>
+        <figure class="intro__media photo">
+          <img src="img/fotos/percheros-ventanal-720.webp" srcset="img/fotos/percheros-ventanal-480.webp 480w, img/fotos/percheros-ventanal-720.webp 720w" sizes="(min-width: 980px) 40vw, 100vw" width="720" height="896" loading="lazy" alt="Percheros con abrigos de temporada junto al ventanal del showroom">
+        </figure>
+        <div class="intro__body">
+          <p class="intro__statement display">Ropamina es un clóset compartido. La ropa que ya no usas se convierte en puntos, y los puntos en la prenda que sí te vas a poner.</p>
+          <div class="intro__text">
+            <p>Cada prenda que llega al showroom ya tuvo una vida. La revisamos, la acomodamos por talla y la dejamos lista para la siguiente.</p>
+            <p>Llevamos dos años armando una comunidad que prefiere piezas únicas a la ropa de una sola temporada.</p>
+            <!-- PENDIENTE: historia de la fundadora y su foto. -->
+          </div>
+          <ul class="facts">
+            <li>30.8 mil personas nos siguen en Instagram</li>
+            <li>Sucursales en CDMX y Puebla</li>
+            <li>Ropa, zapatos, bolsas y accesorios de mujer</li>
+            <li>Todas las tallas y temporadas</li>
+            <li><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Ropamina+closet,+Cuicuilco+38,+Letr%C3%A1n+Valle,+Ciudad+de+M%C3%A9xico" target="_blank" rel="noopener">Lee nuestras opiniones en Google</a></li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- 3. Moda con sentido -->
-    <section class="manifesto" aria-labelledby="manifiesto-titulo">
-      <div class="container manifesto__grid">
+    <section class="section manifesto" aria-labelledby="manifiesto-titulo">
+      <div class="container grid">
         <h2 class="manifesto__title display" id="manifiesto-titulo">Moda con sentido.</h2>
+        <div class="manifesto__points">
+          <p><strong>Lo que ya existe vale.</strong> No hace falta producir más ropa para vestirte distinto: hace falta que la que ya existe circule.</p>
+          <p><strong>Una pieza, una historia.</strong> Nada se repite en los percheros. Lo que encuentras hoy quizá no esté mañana.</p>
+          <p><strong>Sin el guion del fast fashion.</strong> Cuidas el planeta y tu bolsillo, y el significado de cada prenda lo pones tú.</p>
+        </div>
         <figure class="manifesto__media photo">
           <img src="img/fotos/pared-moda-con-sentido-480.webp" width="480" height="597" loading="lazy" alt="Pared amarilla del showroom con la frase Moda con sentido">
           <figcaption>La frase está pintada en nuestra pared.</figcaption>
         </figure>
-        <p><strong>Lo que ya existe vale.</strong> No hace falta producir más ropa para vestirte distinto: hace falta que la que ya existe circule.</p>
-        <p><strong>Una pieza, una historia.</strong> Nada se repite en los percheros. Lo que encuentras hoy quizá no esté mañana.</p>
-        <p><strong>Sin el guion del fast fashion.</strong> Cuidas el planeta y tu bolsillo, y el significado de cada prenda lo pones tú.</p>
       </div>
     </section>
 
     <!-- 4. Cómo funciona -->
-    <section class="how container" id="como-funciona" aria-labelledby="como-titulo">
-      <div class="how__main">
-        <h2 class="h2 display" id="como-titulo">Cómo funciona el intercambio</h2>
-        <p class="section-lead">Cambia lo que ya no usas por algo que te encante. Son cuatro pasos y todo pasa en el showroom.</p>
-        <ol class="steps">
-          <li class="step"><span class="step__n display" aria-hidden="true">1</span><div><h3>Haz limpieza de tu clóset</h3><p>Hasta 20 prendas por visita, en perfecto estado: ropa, zapatos, bolsas y accesorios de mujer.</p></div></li>
-          <li class="step"><span class="step__n display" aria-hidden="true">2</span><div><h3>Agenda tu cita</h3><p>Elige día y hora en esta página y confírmala por WhatsApp.</p></div></li>
-          <li class="step"><span class="step__n display" aria-hidden="true">3</span><div><h3>Recibe tus puntos</h3><p>Revisamos tus prendas contigo y te damos puntos por el total.</p></div></li>
-          <li class="step"><span class="step__n display" aria-hidden="true">4</span><div><h3>Intercambia o compra</h3><p>Usa tus puntos en cualquier prenda del showroom. La cuota de intercambio es de $330.</p></div></li>
-        </ol>
-        <p class="fineprint">No compramos ropa. No recibimos ropa de hombre ni de niños. Los puntos de enero a septiembre vencen en diciembre; los de octubre a diciembre, en marzo.</p>
-      </div>
-      <div class="how__side">
-        <article class="offer">
-          <figure class="photo"><img src="img/fotos/vestidos-fiesta-480.webp" width="480" height="597" loading="lazy" alt="Vestidos de fiesta de colores en el perchero"></figure>
-          <h3 class="display">Ven solo a comprar</h3>
-          <p>No necesitas traer prendas. Piezas únicas a precios fabulosos, también con cita.</p>
-        </article>
-        <article class="offer">
-          <figure class="photo"><img src="img/fotos/live-miercoles-480.webp" width="480" height="480" loading="lazy" alt="Transmisión en vivo de venta desde el showroom"></figure>
-          <h3 class="display">Lives de los miércoles</h3>
-          <p>A las 7 pm en Instagram. Toma captura de lo que te guste y mándala por DM o WhatsApp. Todo con 15&nbsp;% de descuento.</p>
-          <a class="link" href="https://www.instagram.com/ropamina_closet/" target="_blank" rel="noopener">Seguir a @ropamina_closet</a>
-        </article>
+    <section class="section how" id="como-funciona" aria-labelledby="como-titulo">
+      <div class="container grid">
+        <header class="section-head how__head">
+          <h2 class="h2 display" id="como-titulo">Cómo funciona el intercambio</h2>
+          <p class="lead">Cambia lo que ya no usas por algo que te encante. Son cuatro pasos y todo pasa en el showroom.</p>
+        </header>
+        <div class="how__main">
+          <ol class="steps">
+            <li class="step"><span class="step__n display" aria-hidden="true">1</span><div><h3>Haz limpieza de tu clóset</h3><p>Hasta 20 prendas por visita, en perfecto estado: ropa, zapatos, bolsas y accesorios de mujer.</p></div></li>
+            <li class="step"><span class="step__n display" aria-hidden="true">2</span><div><h3>Agenda tu cita</h3><p>Elige día y hora en esta página y confírmala por WhatsApp.</p></div></li>
+            <li class="step"><span class="step__n display" aria-hidden="true">3</span><div><h3>Recibe tus puntos</h3><p>Revisamos tus prendas contigo y te damos puntos por el total.</p></div></li>
+            <li class="step"><span class="step__n display" aria-hidden="true">4</span><div><h3>Intercambia o compra</h3><p>Usa tus puntos en cualquier prenda del showroom. La cuota de intercambio es de $330.</p></div></li>
+          </ol>
+          <p class="fineprint">No compramos ropa. No recibimos ropa de hombre ni de niños. Los puntos de enero a septiembre vencen en diciembre; los de octubre a diciembre, en marzo.</p>
+        </div>
+        <div class="how__side">
+          <article class="offer">
+            <figure class="photo"><img src="img/fotos/vestidos-fiesta-480.webp" width="480" height="597" loading="lazy" alt="Vestidos de fiesta de colores en el perchero"></figure>
+            <div class="offer__body">
+              <h3 class="display">Ven solo a comprar</h3>
+              <p>No necesitas traer prendas. Piezas únicas a precios fabulosos, también con cita.</p>
+            </div>
+          </article>
+          <article class="offer">
+            <figure class="photo"><img src="img/fotos/live-miercoles-480.webp" width="480" height="480" loading="lazy" alt="Transmisión en vivo de venta desde el showroom"></figure>
+            <div class="offer__body">
+              <h3 class="display">Lives de los miércoles</h3>
+              <p>A las 7 pm en Instagram. Toma captura de lo que te guste y mándala por DM o WhatsApp. Todo con 15&nbsp;% de descuento.</p>
+              <a class="link" href="https://www.instagram.com/ropamina_closet/" target="_blank" rel="noopener">Seguir a @ropamina_closet</a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- 5. Galería -->
-    <section class="gallery" id="showroom" aria-labelledby="showroom-titulo">
-      <div class="container gallery__grid">
-        <div class="gallery__intro">
+    <section class="section gallery" id="showroom" aria-labelledby="showroom-titulo">
+      <div class="container grid">
+        <header class="section-head gallery__head">
           <h2 class="h2 display" id="showroom-titulo">El showroom</h2>
-          <p class="section-lead">Una casa con luz de tarde, una chimenea de piedra y percheros ordenados por talla. Así se ve antes de que llegues.</p>
+          <p class="lead">Una casa con luz de tarde, una chimenea de piedra y percheros ordenados por talla. Así se ve antes de que llegues.</p>
+        </header>
+        <figure class="photo gallery__feature"><img src="img/fotos/probadores-720.webp" srcset="img/fotos/probadores-480.webp 480w, img/fotos/probadores-720.webp 720w" sizes="(min-width: 980px) 48vw, 100vw" width="720" height="896" loading="lazy" alt="Probadores con cortinas azul cobalto y espejo de arco dorado"><figcaption>Los probadores</figcaption></figure>
+        <div class="gallery__set">
           <figure class="photo"><img src="img/fotos/maniqui-azul-480.webp" width="480" height="597" loading="lazy" alt="Maniquí de terciopelo azul con sombrero y vestido bordado junto a la escalera"><figcaption>Looks armados</figcaption></figure>
+          <figure class="photo"><img src="img/fotos/aretes-480.webp" width="480" height="373" loading="lazy" alt="Pared amarilla con aretes y collares"><figcaption>Aretes y accesorios</figcaption></figure>
+          <figure class="photo"><img src="img/fotos/vestido-rojo-espejo-480.webp" width="480" height="597" loading="lazy" alt="Vestido de noche rojo y bufandas tejidas junto al espejo"><figcaption>Piezas únicas</figcaption></figure>
+          <figure class="photo"><img src="img/fotos/abrigos-480.webp" width="480" height="597" loading="lazy" alt="Abrigos y chamarras de temporada en el perchero"><figcaption>Abrigos de invierno</figcaption></figure>
         </div>
-        <figure class="photo gallery__feature"><img src="img/fotos/probadores-720.webp" srcset="img/fotos/probadores-480.webp 480w, img/fotos/probadores-720.webp 720w" sizes="(min-width: 980px) 46vw, 100vw" width="720" height="896" loading="lazy" alt="Probadores con cortinas azul cobalto y espejo de arco dorado"><figcaption>Los probadores</figcaption></figure>
-        <figure class="photo gallery__sq"><img src="img/fotos/aretes-480.webp" width="480" height="373" loading="lazy" alt="Pared amarilla con aretes y collares"><figcaption>Aretes y accesorios</figcaption></figure>
-        <figure class="photo gallery__sq gallery__sq--low"><img src="img/fotos/vestido-rojo-espejo-480.webp" width="480" height="597" loading="lazy" alt="Vestido de noche rojo y bufandas tejidas junto al espejo"><figcaption>Piezas únicas</figcaption></figure>
-        <figure class="photo gallery__sq gallery__sq--mid"><img src="img/fotos/abrigos-480.webp" width="480" height="597" loading="lazy" alt="Abrigos y chamarras de temporada en el perchero"><figcaption>Abrigos de invierno</figcaption></figure>
       </div>
     </section>
 
     <!-- 6. Citas -->
-    <section class="booking" id="cita" aria-labelledby="cita-titulo">
-      <div class="container booking__grid">
+    <section class="section booking" id="cita" aria-labelledby="cita-titulo">
+      <div class="container grid">
         <div class="booking__info">
-          <h2 class="booking__title display" id="cita-titulo">Aparta tu visita.</h2>
-          <p class="booking__lead">Elige a qué vienes, el día y la hora. Te mandamos a WhatsApp con el mensaje listo; tu cita queda apartada cuando te contestamos.</p>
+          <h2 class="h2 display" id="cita-titulo">Aparta tu visita.</h2>
+          <p class="lead booking__lead">Elige a qué vienes, el día y la hora. Te mandamos a WhatsApp con el mensaje listo; tu cita queda apartada cuando te contestamos.</p>
           <p class="status status--pill"><span class="status__dot" aria-hidden="true"></span><span data-abierto>Horario de lunes a sábado</span></p>
           <table class="hours">
             <caption>Horario del showroom</caption>
@@ -247,7 +263,8 @@
     </section>
 
     <!-- 7. Preguntas -->
-    <section class="faq container" id="preguntas" aria-labelledby="preguntas-titulo">
+    <section class="section faq" id="preguntas" aria-labelledby="preguntas-titulo">
+      <div class="container grid">
       <h2 class="h2 display faq__title" id="preguntas-titulo">Lo que más nos preguntan</h2>
       <div class="faq__list">
         <details open><summary>¿Necesito sacar cita?</summary><p>Sí. Agéndala en esta página o escríbenos por DM o por WhatsApp al 55 4898 3349.</p></details>
@@ -259,15 +276,16 @@
         <details><summary>¿Mis puntos vencen?</summary><p>Sí. Los puntos de enero a septiembre vencen en diciembre; los de octubre a diciembre, en marzo del año siguiente.</p></details>
         <!-- PENDIENTE: "¿Hacen envíos?" y "¿Cómo valoran las prendas?" cuando Ropamina dé la respuesta. -->
       </div>
+      </div>
     </section>
 
     <!-- 8. Ubicación -->
-    <section class="location" id="ubicacion" aria-labelledby="ubicacion-titulo">
-      <div class="container location__grid">
+    <section class="section location" id="ubicacion" aria-labelledby="ubicacion-titulo">
+      <div class="container grid">
         <div class="location__info">
           <h2 class="h2 display" id="ubicacion-titulo">Busca la puerta amarilla.</h2>
           <address>Cuicuilco 38, col. Letrán Valle<br>Benito Juárez, 03650, CDMX</address>
-          <div class="location__actions">
+          <div class="actions">
             <a class="btn btn--dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ropamina+closet,+Cuicuilco+38,+Letr%C3%A1n+Valle,+Ciudad+de+M%C3%A9xico" target="_blank" rel="noopener">Cómo llegar</a>
             <a class="link" href="https://wa.me/525548983349" target="_blank" rel="noopener">WhatsApp 55 4898 3349</a>
           </div>
@@ -276,9 +294,11 @@
             <p><a class="link" href="https://www.instagram.com/ropamina_puebla/" target="_blank" rel="noopener">@ropamina_puebla</a></p>
           </div>
         </div>
-        <figure class="photo location__door"><img src="img/fotos/puerta-amarilla-480.webp" width="480" height="597" loading="lazy" alt="La puerta amarilla de la entrada del showroom"><figcaption>La entrada</figcaption></figure>
-        <div class="map">
-          <iframe title="Mapa de Ropamina en Cuicuilco 38, Letrán Valle" src="https://www.google.com/maps?q=Ropamina+closet,+Cuicuilco+38,+Letr%C3%A1n+Valle,+03650+Ciudad+de+M%C3%A9xico&amp;hl=es&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="location__media">
+          <figure class="photo location__door"><img src="img/fotos/puerta-amarilla-480.webp" width="480" height="597" loading="lazy" alt="La puerta amarilla de la entrada del showroom"><figcaption>La entrada</figcaption></figure>
+          <div class="map">
+            <iframe title="Mapa de Ropamina en Cuicuilco 38, Letrán Valle" src="https://www.google.com/maps?q=Ropamina+closet,+Cuicuilco+38,+Letr%C3%A1n+Valle,+03650+Ciudad+de+M%C3%A9xico&amp;hl=es&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          </div>
         </div>
       </div>
     </section>
