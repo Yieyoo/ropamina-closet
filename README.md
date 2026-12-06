@@ -39,7 +39,7 @@ Abre `index.html` en el navegador o usa Live Server en VS Code. El mapa de Googl
 
 1. Sube la carpeta a un repositorio.
 2. Settings → Pages → Deploy from a branch → `main` / `(root)`.
-3. Con dominio propio: agrega el archivo `CNAME` y, en `index.html`, `<link rel="canonical">`, `og:url` y la dirección completa de `og:image`. Después agrega `sitemap.xml` y su línea en `robots.txt`.
+3. Publicado en https://yieyoo.github.io/ropamina-closet/ . Con dominio propio: agrega el archivo `CNAME` y cambia esa dirección en `index.html` (canonical, og:url, og:image y JSON-LD), `sitemap.xml` y `robots.txt`.
 
 ## Seguridad y rendimiento
 

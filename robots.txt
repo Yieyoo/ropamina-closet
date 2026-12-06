@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://yieyoo.github.io/ropamina-closet/sitemap.xml
