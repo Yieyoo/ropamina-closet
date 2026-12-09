@@ -20,21 +20,35 @@
   }
 
   /* ---------- Video de la comunidad ----------
-   * Se reproduce siempre en bucle y sin sonido (atributo autoplay). El botón permite pausarlo (WCAG 2.2.2). */
+   * Siempre en reproducción, en bucle, sin sonido y más lento que el original. */
   var video = document.querySelector('[data-video-auto]');
   if (video) {
-    var boton = video.parentNode.querySelector('.video-toggle');
-    var play = function () { var r = video.play(); if (r && r.catch) r.catch(function () {}); };
+    var VELOCIDAD = 0.6;
+    var lento = function () { video.defaultPlaybackRate = VELOCIDAD; video.playbackRate = VELOCIDAD; };
+    var play = function () { lento(); var r = video.play(); if (r && r.catch) r.catch(function () {}); };
+    video.addEventListener('loadedmetadata', lento);
+    video.addEventListener('play', lento);
     play();
-    if (boton) {
-      boton.hidden = false;
-      boton.addEventListener('click', function () {
-        var pausar = !video.paused;
-        if (pausar) video.pause(); else play();
-        boton.setAttribute('aria-pressed', String(pausar));
-        boton.textContent = pausar ? 'Reproducir video' : 'Pausar video';
-      });
-    }
+  }
+
+  /* ---------- Contador de seguidores ----------
+   * Al aparecer en pantalla sube de 1 a 30,800 y termina en el texto original ("30.8 mil"). */
+  var contador = document.querySelector('[data-contar]');
+  if (contador && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var meta = Number(contador.dataset.contar), final = contador.textContent, DURACION = 2000;
+    contador.textContent = '1';
+    var obs = new IntersectionObserver(function (entradas) {
+      if (!entradas[0].isIntersecting) return;
+      obs.disconnect();
+      var t0 = null;
+      (function paso(t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min((t - t0) / DURACION, 1), suave = 1 - Math.pow(1 - k, 3);
+        contador.textContent = k < 1 ? Math.max(1, Math.round(meta * suave)).toLocaleString('es-MX') : final;
+        if (k < 1) requestAnimationFrame(paso);
+      })(performance.now());
+    }, { threshold: 0.6 });
+    obs.observe(contador);
   }
 
   if (!D) return;
