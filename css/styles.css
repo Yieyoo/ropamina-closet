@@ -463,12 +463,31 @@ a { color: inherit; }
 .footer__word { font-size: 19.2cqi; line-height: .82; letter-spacing: -.02em; white-space: nowrap; }
 .footer__tape { display: inline-block; margin-top: var(--s1); background: var(--amarillo); color: var(--negro); font-weight: 700; letter-spacing: .4em; font-size: var(--t-mini); padding: 6px 14px; }
 .footer__bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s3) var(--s4); margin-top: var(--s6); padding-top: var(--s3); border-top: 1px solid #4A4A4A; font-size: var(--t-meta); }
-.footer__links { display: flex; flex-wrap: wrap; gap: 4px var(--s4); }
-.footer__links a { padding: var(--s1) 0; }
-.footer__cta { color: var(--amarillo); font-weight: 700; }
+/* Redes: logo en círculo amarillo, nombre y usuario; todo el renglón es enlace. */
+.footer__redes { width: 100%; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--s2) var(--gap); }
+.red { display: flex; align-items: center; gap: 12px; padding: 6px 0; text-decoration: none; color: var(--blanco); }
+.red__icono { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--amarillo); color: var(--negro); transition: transform .2s var(--ease); }
+.red__icono svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.red__icono .relleno { fill: currentColor; stroke: none; }
+.red__texto { display: grid; line-height: 1.25; min-width: 0; }
+.red__nombre { font-weight: 700; font-size: 15px; }
+.red__dato { font-size: 14px; color: #BDBDBD; overflow-wrap: anywhere; }
+.red:hover .red__icono { transform: scale(1.08); }
+.red:hover .red__nombre { text-decoration: underline; text-underline-offset: 4px; }
+.red--cta .red__icono { background: var(--blanco); }
+.red--cta .red__nombre { color: var(--amarillo); }
 .footer__credit { width: 100%; color: #B5B5B5; font-size: var(--t-mini); }
 .footer { background: var(--negro); } /* el footer va liso */
-@media (max-width: 639px) { .footer__links { display: grid; grid-template-columns: repeat(2, max-content); column-gap: var(--s5); } }
+@media (max-width: 639px) {
+  /* Celular: dos columnas compactas. */
+  .footer__redes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; }
+  .red { gap: 8px; padding: 2px 0; align-items: center; }
+  .red__icono { width: 32px; height: 32px; }
+  .red__icono svg { width: 16px; height: 16px; }
+  .red__nombre { font-size: 13px; }
+  .red__dato { font-size: 12px; overflow-wrap: normal; }
+}
+@media (min-width: 980px) { .footer__redes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* ---------- Movimiento ---------- */
 @keyframes resalta { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }

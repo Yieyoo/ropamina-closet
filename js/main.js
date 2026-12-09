@@ -49,7 +49,7 @@
   })();
 
   /* ---------- Contador de seguidores ----------
-   * Al aparecer en pantalla sube de 1 a 5,000 y termina en el texto original ("+ de 5,000"). */
+   * Al aparecer en pantalla sube de 1 a 30,000 y termina en el texto original ("+ de 30 mil"). */
   var contador = document.querySelector('[data-contar]');
   if (contador && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var meta = Number(contador.dataset.contar), final = contador.textContent, DURACION = 2000;
