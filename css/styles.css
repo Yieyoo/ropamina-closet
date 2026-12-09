@@ -17,7 +17,7 @@
      hero A · nosotras B · manifiesto A · cómo funciona B · showroom N ·
      citas A · preguntas N · ubicación A · footer N.
    - En escritorio cada sección ocupa una pantalla (alto útil: --alto).
-   - Fotos en 640/1080 px; el video de Nosotras se reproduce siempre.
+   - Fotos en 640/1080 px; la comunidad en Nosotras es una imagen animada (WebP) que se mueve siempre.
    ===================================================================== */
 
 /* ---------- Fuentes (autoalojadas, licencia OFL en /fonts) ---------- */
@@ -197,13 +197,14 @@ a { color: inherit; }
 /* Trazo amarillo tipo marcador detrás de "piezas únicas". */
 .resaltado { background: linear-gradient(transparent 55%, var(--amarillo) 55%, var(--amarillo) 92%, transparent 92%); color: inherit; padding: 0 .08em; font-weight: 700; white-space: nowrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .intro__video { position: relative; }
-.intro__video video { display: block; width: 100%; height: auto; aspect-ratio: var(--r-retrato); object-fit: cover; background: var(--negro); }
+/* Imagen animada (WebP) de la comunidad: se mueve siempre, también con ahorro de batería. */
+.intro__video img { display: block; width: 100%; height: auto; aspect-ratio: var(--r-retrato); object-fit: cover; background: var(--negro); transform: none !important; }
 .contador { font-weight: 700; font-size: 1.25em; }
 .facts { list-style: none; padding: 0; border-top: var(--linea); font-size: var(--t-meta); }
 .facts li { padding: 12px 0; border-bottom: var(--linea); }
 @media (max-width: 979px) { .intro__media { order: 2; } .intro__body { display: contents; } .intro__text { order: 3; } .facts { order: 4; } }
 @media (min-width: 640px) and (max-width: 979px) {
-  .intro__media img, .intro__video video { aspect-ratio: var(--r-horizontal); }
+  .intro__media img { aspect-ratio: var(--r-horizontal); }
   .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); border-top: 0; }
   .facts li { border-top: var(--linea); border-bottom: 0; }
   .facts li:last-child { grid-column: 1 / -1; }
@@ -212,7 +213,7 @@ a { color: inherit; }
 @media (min-width: 980px) {
   .intro .grid { align-items: center; }
   .intro__media { grid-column: 1 / span 5; }
-  .intro__video video { max-height: var(--alto); }
+  .intro__video img { max-height: var(--alto); }
   .intro__body { gap: var(--s3); }
   .facts li { padding: 10px 0; }
   .intro__body { grid-column: 7 / span 6; }
@@ -247,21 +248,25 @@ a { color: inherit; }
 }
 
 /* ---------- 4. Cómo funciona ---------- */
-/* Los cuatro pasos son tarjetas iguales: 1 y 2 amarillas, 3 y 4 negras. */
+/* Los cuatro pasos son tarjetas iguales en tablero de ajedrez: 1 y 4 amarillas, 2 y 3 negras. */
 .steps { list-style: none; padding: 0; display: grid; gap: var(--s2); }
 .step { display: grid; grid-template-rows: auto 1fr; gap: var(--s2); padding: var(--s4); background: var(--puntos), var(--amarillo); }
-.step:nth-child(n+3) { background: var(--grano), var(--estudio), var(--negro); color: var(--blanco); }
+.step:nth-child(2), .step:nth-child(3) { background: radial-gradient(rgba(242, 211, 0, .28) 1.2px, transparent 1.7px) 0 0 / 16px 16px, var(--estudio), var(--negro); color: var(--blanco); }
 .step__n { font-size: 64px; line-height: .8; }
 .step h3 { font-size: 20px; line-height: 1.25; margin-bottom: 6px; }
 .step p { color: var(--texto-2); font-size: var(--t-meta); line-height: 1.5; }
-.step:nth-child(n+3) p { color: #D6D6D6; }
-.step:nth-child(n+3) .step__n { color: var(--amarillo); }
+.step:nth-child(2) p, .step:nth-child(3) p { color: #D6D6D6; }
+.step:nth-child(2) .step__n, .step:nth-child(3) .step__n { color: var(--amarillo); }
 /* Ofertas: recuadros de texto con borde, sin foto. */
 .how__side { display: grid; gap: var(--s2); align-content: start; }
 .offer { display: grid; gap: var(--s1); justify-items: start; padding: var(--s3); border: 1.5px solid var(--negro); background: #FCF8F0; }
 .offer h3 { font-size: var(--t-h3); line-height: 1.1; }
 .offer__body { display: grid; gap: var(--s1); justify-items: start; }
 .offer__body p { font-size: var(--t-meta); line-height: 1.5; }
+/* Ícono de cartera con billete: solo en celular, para llenar el espacio de la tarjeta. */
+.offer__icono { display: none; }
+.offer__billete { fill: var(--amarillo); }
+.offer__cartera { fill: var(--blanco); }
 @media (min-width: 640px) {
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .how__side { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -277,6 +282,7 @@ a { color: inherit; }
 
 /* ---------- 5. Galería: moodboard de polaroids ---------- */
 .gallery .lead { color: #E6E6E6; }
+.baraja__pista { display: none; }
 .moodboard { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s3); padding: var(--s2) var(--s1); }
 .moodboard .photo { position: relative; overflow: visible; background: var(--blanco); padding: 8px 8px 48px; box-shadow: 0 14px 30px rgba(0, 0, 0, .45); transition: transform .4s var(--ease); }
 .moodboard .photo img { aspect-ratio: var(--r-retrato); }
@@ -497,7 +503,7 @@ a { color: inherit; }
   .intro .grid { align-items: stretch; }
   /* El video toma exactamente el alto de la columna de datos: los dos bloques quedan parejos. */
   .intro__video { position: relative; min-height: 100%; }
-  .intro__video video { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+  .intro__video img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
   .facts { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; justify-content: space-between; border-top: 0; font-size: 14px; line-height: 1.35; }
   .facts li { padding: 9px 0; border-bottom: var(--linea); }
   .facts li:last-child { border-bottom: 0; }
@@ -533,20 +539,23 @@ a { color: inherit; }
   .offer__body { gap: 4px; }
   .offer__body p { font-size: 14px; line-height: 1.35; text-align: justify; hyphens: manual; }
   .offer .link { justify-self: center; text-align: center; }
+  .offer__body { height: 100%; grid-template-rows: auto auto 1fr; }
+  .offer__icono { display: block; justify-self: center; align-self: center; margin-top: 6px; }
   .offer .link { font-size: 14px; text-underline-offset: 4px; }
 
-  /* Showroom: collage de polaroids encimadas y giradas, todo a la vista (como en escritorio). */
-  .moodboard { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); height: 560px; gap: 0; padding: var(--s2) 0 0; }
-  .moodboard .photo { display: flex; flex-direction: column; padding: 6px 6px 34px; box-shadow: 0 10px 22px rgba(0, 0, 0, .5); }
-  .moodboard .photo img { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
-  .moodboard .photo figcaption { left: 8px; right: 8px; bottom: 5px; min-height: 26px; display: flex; align-items: flex-end; font-size: 12px; line-height: 1.1; }
-  .moodboard .photo::before { width: 54px; height: 16px; margin-left: -27px; top: -8px; }
-  .moodboard .photo:nth-child(1) { grid-column: 1 / span 4; grid-row: 1 / span 4; transform: rotate(-3deg); z-index: 2; margin: 0 6px 10px 0; }
-  .moodboard .photo:nth-child(1) img { aspect-ratio: auto; }
-  .moodboard .photo:nth-child(2) { grid-column: 4 / span 3; grid-row: 1 / span 4; transform: rotate(4deg); z-index: 3; margin: 16px 0 0 12px; }
-  .moodboard .photo:nth-child(3) { grid-column: 1 / span 2; grid-row: 5 / span 4; transform: rotate(3deg); z-index: 4; margin: 8px 4px 0 0; }
-  .moodboard .photo:nth-child(4) { grid-column: 3 / span 2; grid-row: 5 / span 4; transform: rotate(-3deg); z-index: 5; margin: 22px 2px 0 4px; }
-  .moodboard .photo:nth-child(5) { grid-column: 5 / span 2; grid-row: 5 / span 4; transform: rotate(2.5deg); z-index: 4; margin: 4px 0 0 6px; }
+  /* Showroom: baraja de polaroids. Al tocar, la de arriba sale y aparece la siguiente (js/main.js). */
+  .moodboard { display: block; position: relative; height: 350px; padding: 0; margin-top: var(--s2); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .moodboard .photo { position: absolute; left: 50%; top: 10px; width: 62%; margin: 0; padding: 7px 7px 34px; display: block; transform-origin: 50% 80%; transition: transform .45s var(--ease), opacity .35s ease; }
+  .moodboard .photo img, .moodboard .photo:nth-child(1) img { aspect-ratio: var(--r-retrato); width: 100%; height: auto; object-fit: cover; }
+  /* Todas las cartas del mismo tamaño. */
+  .moodboard .photo figcaption { left: 10px; right: 10px; bottom: 9px; font-size: 13px; }
+  .moodboard .photo[data-pos="0"] { transform: translateX(-50%) rotate(-2deg); z-index: 5; }
+  .moodboard .photo[data-pos="1"] { transform: translateX(-46%) rotate(4deg); z-index: 4; }
+  .moodboard .photo[data-pos="2"] { transform: translateX(-54%) rotate(-6deg); z-index: 3; }
+  .moodboard .photo[data-pos="3"] { transform: translateX(-50%) rotate(7deg); z-index: 2; }
+  .moodboard .photo[data-pos="4"] { transform: translateX(-50%) rotate(-8deg); z-index: 1; }
+  .moodboard .photo.se-va { transform: translateX(40%) rotate(18deg); opacity: 0; }
+  .baraja__pista { display: block; margin-top: var(--s2); text-align: center; color: #CFCFCF; font-size: 14px; }
 
   /* Citas: título arriba; horario a la izquierda y formulario compacto a la derecha. */
   /* Un solo recuadro blanco: horario a la izquierda y formulario a la derecha, del mismo alto. */

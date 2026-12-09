@@ -19,17 +19,34 @@
     });
   }
 
-  /* ---------- Video de la comunidad ----------
-   * Siempre en reproducción, en bucle, sin sonido y a 40 % de la velocidad original. */
-  var video = document.querySelector('[data-video-auto]');
-  if (video) {
-    var VELOCIDAD = 0.4;
-    var lento = function () { video.defaultPlaybackRate = VELOCIDAD; video.playbackRate = VELOCIDAD; };
-    var play = function () { lento(); var r = video.play(); if (r && r.catch) r.catch(function () {}); };
-    video.addEventListener('loadedmetadata', lento);
-    video.addEventListener('play', lento);
-    play();
-  }
+  /* ---------- Showroom en celular: baraja de polaroids ----------
+   * Al tocar (o con Enter / espacio) la foto de arriba sale y pasa al fondo del mazo. */
+  (function () { // bloque propio: sus variables no chocan con las del horario
+    var mazo = document.querySelector('.moodboard');
+    if (mazo && window.matchMedia('(max-width: 639px)').matches) {
+      var cartas = Array.prototype.slice.call(mazo.querySelectorAll('.photo'));
+      var orden = cartas.map(function (_, i) { return i; });
+      var acomoda = function () { orden.forEach(function (idx, pos) { cartas[idx].dataset.pos = pos; }); };
+      acomoda();
+      mazo.setAttribute('role', 'button');
+      mazo.setAttribute('tabindex', '0');
+      mazo.setAttribute('aria-label', 'Ver la siguiente foto del showroom');
+      var pista = document.createElement('p');
+      pista.className = 'baraja__pista';
+      pista.textContent = 'Toca la foto para ver la siguiente';
+      mazo.after(pista);
+      var ocupado = false;
+      var siguiente = function () {
+        if (ocupado) return;
+        ocupado = true;
+        var arriba = cartas[orden[0]];
+        arriba.classList.add('se-va');
+        setTimeout(function () { arriba.classList.remove('se-va'); orden.push(orden.shift()); acomoda(); ocupado = false; }, 380);
+      };
+      mazo.addEventListener('click', siguiente);
+      mazo.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); siguiente(); } });
+    }
+  })();
 
   /* ---------- Contador de seguidores ----------
    * Al aparecer en pantalla sube de 1 a 5,000 y termina en el texto original ("+ de 5,000"). */
