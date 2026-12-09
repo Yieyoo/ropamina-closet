@@ -17,6 +17,10 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
     });
+    // Tocar fuera del menú (o del botón) también lo cierra.
+    document.addEventListener('click', function (e) {
+      if (toggle.getAttribute('aria-expanded') === 'true' && !menu.contains(e.target) && !toggle.contains(e.target)) setMenu(false);
+    });
   }
 
   /* ---------- Showroom en celular: baraja de polaroids ----------
