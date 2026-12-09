@@ -109,7 +109,7 @@
       <div class="container grid">
         <h2 class="sr-only" id="nosotras-titulo">Nosotras</h2>
         <figure class="intro__media photo intro__video">
-          <video muted loop playsinline preload="none" poster="img/fotos/comunidad-poster.webp" width="576" height="1024" aria-label="Clientas de Ropamina en el showroom con su bolsa amarilla" data-video-auto>
+          <video autoplay muted loop playsinline preload="auto" poster="img/fotos/comunidad-poster.webp" width="576" height="1024" aria-label="Clientas de Ropamina en el showroom con su bolsa amarilla" data-video-auto>
             <source src="img/fotos/comunidad.mp4" type="video/mp4">
           </video>
           <button class="video-toggle" type="button" aria-pressed="false" hidden>Pausar video</button>
@@ -191,7 +191,7 @@
           <h2 class="h2 display" id="showroom-titulo">El showroom</h2>
           <p class="lead">Una casa con luz de tarde, una chimenea de piedra y percheros ordenados por talla. Así se ve antes de que llegues.</p>
         </header>
-        <div class="gallery__strip" role="region" aria-label="Fotos del showroom" tabindex="0">
+        <div class="gallery__collage">
           <figure class="photo"><img src="img/fotos/percheros-tallas-1080.webp" srcset="img/fotos/percheros-tallas-640.webp 640w, img/fotos/percheros-tallas-1080.webp 1080w" sizes="(min-width: 980px) 18vw, (min-width: 640px) 40vw, 72vw" width="1080" height="1440" loading="lazy" alt="Sala del showroom con percheros llenos de ropa"><figcaption>Percheros por talla</figcaption></figure>
           <figure class="photo"><img src="img/fotos/maniqui-vestido-rosa-1080.webp" srcset="img/fotos/maniqui-vestido-rosa-640.webp 640w, img/fotos/maniqui-vestido-rosa-1080.webp 1080w" sizes="(min-width: 980px) 18vw, (min-width: 640px) 40vw, 72vw" width="1080" height="1440" loading="lazy" alt="Maniquí azul con vestido rosa de tul en la escalera, junto a plantas"><figcaption>Looks armados</figcaption></figure>
           <figure class="photo"><img src="img/fotos/aretes-verdes-1080.webp" srcset="img/fotos/aretes-verdes-640.webp 640w, img/fotos/aretes-verdes-1080.webp 1080w" sizes="(min-width: 980px) 18vw, (min-width: 640px) 40vw, 72vw" width="1080" height="1440" loading="lazy" alt="Aretes verdes y rosas en un exhibidor dorado"><figcaption>Aretes y accesorios</figcaption></figure>
@@ -202,7 +202,7 @@
     </section>
 
     <!-- 6. Citas -->
-    <section class="section booking" id="cita" aria-labelledby="cita-titulo">
+    <section class="section section--amarillo booking" id="cita" aria-labelledby="cita-titulo">
       <div class="container grid">
         <div class="booking__info">
           <h2 class="h2 display" id="cita-titulo">Aparta tu visita.</h2>
@@ -221,12 +221,13 @@
 
         <form class="booking-form" id="form-cita" novalidate aria-labelledby="form-cita-titulo">
           <h3 class="sr-only" id="form-cita-titulo">Solicitud de cita</h3>
-          <fieldset class="field">
+          <fieldset class="field field--motivo">
             <legend>¿A qué vienes?</legend>
             <div class="chips" data-motivos></div>
           </fieldset>
 
-          <fieldset class="field">
+          <div class="booking-form__col">
+          <fieldset class="field field--dia">
             <legend>Elige el día</legend>
             <div class="cal">
               <div class="cal__head">
@@ -240,12 +241,14 @@
             </div>
           </fieldset>
 
-          <fieldset class="field">
+          </div>
+          <div class="booking-form__col">
+          <fieldset class="field field--hora">
             <legend>Elige la hora</legend>
             <div class="slots" data-horas aria-live="polite"><p class="hint">Primero elige un día en el calendario y aquí aparecen sus horarios.</p></div>
           </fieldset>
 
-          <div class="field">
+          <div class="field field--nombre">
             <label for="nombre">Tu nombre</label>
             <input id="nombre" name="nombre" type="text" autocomplete="given-name" maxlength="60" placeholder="¿Cómo te llamas?" aria-describedby="error-cita">
           </div>
@@ -260,13 +263,14 @@
             Solicitar por WhatsApp
           </button>
           <p class="form-note">Se abre WhatsApp con tu mensaje listo. Es una solicitud: tu lugar queda apartado cuando Ropamina te contesta.</p>
+          </div>
           <noscript><p class="form-note">Para usar el calendario activa JavaScript, o <a href="https://wa.me/525548983349">escríbenos por WhatsApp</a>.</p></noscript>
         </form>
       </div>
     </section>
 
     <!-- 7. Preguntas -->
-    <section class="section faq" id="preguntas" aria-labelledby="preguntas-titulo">
+    <section class="section section--negro faq" id="preguntas" aria-labelledby="preguntas-titulo">
       <div class="container grid">
       <h2 class="h2 display faq__title" id="preguntas-titulo">Lo que más nos preguntan</h2>
       <div class="faq__list">
@@ -283,7 +287,7 @@
     </section>
 
     <!-- 8. Ubicación -->
-    <section class="section location" id="ubicacion" aria-labelledby="ubicacion-titulo">
+    <section class="section section--amarillo location" id="ubicacion" aria-labelledby="ubicacion-titulo">
       <div class="container grid">
         <div class="location__info">
           <h2 class="h2 display" id="ubicacion-titulo">Busca la puerta amarilla.</h2>
@@ -298,7 +302,6 @@
           </div>
         </div>
         <div class="location__media">
-          <figure class="photo location__door"><img src="img/fotos/puerta-amarilla-720.webp" srcset="img/fotos/puerta-amarilla-480.webp 480w, img/fotos/puerta-amarilla-720.webp 720w" sizes="(min-width: 980px) 22vw, (min-width: 640px) 40vw, 100vw" width="480" height="597" loading="lazy" alt="La puerta amarilla de la entrada del showroom"><figcaption>La entrada</figcaption></figure>
           <div class="map">
             <iframe title="Mapa de Ropamina en Cuicuilco 38, Letrán Valle" src="https://www.google.com/maps?q=Ropamina+closet,+Cuicuilco+38,+Letr%C3%A1n+Valle,+03650+Ciudad+de+M%C3%A9xico&amp;hl=es&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
