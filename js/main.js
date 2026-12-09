@@ -36,6 +36,9 @@
   var contador = document.querySelector('[data-contar]');
   if (contador && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var meta = Number(contador.dataset.contar), final = contador.textContent, DURACION = 2000;
+    // Aparta el ancho del texto final para que, mientras cuenta, el resto del renglón no se mueva.
+    contador.style.display = getComputedStyle(contador).display === 'block' ? 'block' : 'inline-block';
+    contador.style.minWidth = Math.ceil(contador.getBoundingClientRect().width) + 'px';
     contador.textContent = '1';
     var obs = new IntersectionObserver(function (entradas) {
       if (!entradas[0].isIntersecting) return;
