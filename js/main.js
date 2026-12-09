@@ -19,6 +19,31 @@
     });
   }
 
+  /* ---------- Video de la comunidad ----------
+   * Se descarga y reproduce solo cuando está en pantalla. Con "reducir movimiento" se queda en la portada.
+   * El botón permite pausarlo (WCAG 2.2.2). */
+  var video = document.querySelector('[data-video-auto]');
+  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (video && !quieto && 'IntersectionObserver' in window) {
+    var boton = video.parentNode.querySelector('.video-toggle');
+    var pausadoPorUsuario = false;
+    var play = function () { var r = video.play(); if (r && r.catch) r.catch(function () {}); };
+    new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (e) {
+        if (e.isIntersecting && !pausadoPorUsuario) play(); else video.pause();
+      });
+    }, { threshold: 0.25 }).observe(video);
+    if (boton) {
+      boton.hidden = false;
+      boton.addEventListener('click', function () {
+        pausadoPorUsuario = !pausadoPorUsuario;
+        if (pausadoPorUsuario) video.pause(); else play();
+        boton.setAttribute('aria-pressed', String(pausadoPorUsuario));
+        boton.textContent = pausadoPorUsuario ? 'Reproducir video' : 'Pausar video';
+      });
+    }
+  }
+
   if (!D) return;
 
   /* ---------- Utilidades de horario (compartidas con citas.js) ---------- */

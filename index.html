@@ -25,7 +25,7 @@
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preload" href="fonts/gloock-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/zalando-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="img/fotos/saco-chimenea-720.webp" as="image" type="image/webp">
+  <link rel="preload" as="image" type="image/webp" imagesrcset="img/fotos/maniqui-abrigo-amarillo-640.webp 640w, img/fotos/maniqui-abrigo-amarillo-1080.webp 1080w" imagesizes="(min-width: 980px) 50vw, 100vw">
   <link rel="stylesheet" href="css/styles.css">
   <script defer src="js/datos.js"></script>
   <script defer src="js/main.js"></script>
@@ -98,9 +98,9 @@
         </p>
       </div>
       <figure class="hero__media">
-        <img src="img/fotos/saco-chimenea-720.webp" srcset="img/fotos/saco-chimenea-480.webp 480w, img/fotos/saco-chimenea-720.webp 720w" sizes="(min-width: 980px) 58vw, 100vw" width="720" height="896" alt="Saco de pata de gallo con blusa naranja junto a la chimenea de piedra del showroom y un sombrero amarillo colgado" fetchpriority="high">
+        <img src="img/fotos/maniqui-abrigo-amarillo-1080.webp" srcset="img/fotos/maniqui-abrigo-amarillo-640.webp 640w, img/fotos/maniqui-abrigo-amarillo-1080.webp 1080w" sizes="(min-width: 980px) 50vw, 100vw" width="1080" height="1440" alt="Maniquí azul con abrigo amarillo y vestido estampado en la escalera rosa del showroom, junto a una maceta amarilla con flores" fetchpriority="high">
         <span class="hero__door" aria-hidden="true"></span>
-        <figcaption class="tag">Junto a la chimenea del showroom</figcaption>
+        <figcaption class="tag">En la escalera del showroom</figcaption>
       </figure>
     </section>
 
@@ -108,8 +108,11 @@
     <section class="section intro" id="nosotras" aria-labelledby="nosotras-titulo">
       <div class="container grid">
         <h2 class="sr-only" id="nosotras-titulo">Nosotras</h2>
-        <figure class="intro__media photo">
-          <img src="img/fotos/percheros-ventanal-720.webp" srcset="img/fotos/percheros-ventanal-480.webp 480w, img/fotos/percheros-ventanal-720.webp 720w" sizes="(min-width: 980px) 40vw, 100vw" width="720" height="896" loading="lazy" alt="Percheros con abrigos de temporada junto al ventanal del showroom">
+        <figure class="intro__media photo intro__video">
+          <video muted loop playsinline preload="none" poster="img/fotos/comunidad-poster.webp" width="576" height="1024" aria-label="Clientas de Ropamina en el showroom con su bolsa amarilla" data-video-auto>
+            <source src="img/fotos/comunidad.mp4" type="video/mp4">
+          </video>
+          <button class="video-toggle" type="button" aria-pressed="false" hidden>Pausar video</button>
         </figure>
         <div class="intro__body">
           <p class="intro__statement display">Ropamina es un clóset compartido. La ropa que ya no usas se convierte en puntos, y los puntos en la prenda que sí te vas a poner.</p>
@@ -130,7 +133,7 @@
     </section>
 
     <!-- 3. Moda con sentido -->
-    <section class="section manifesto" aria-labelledby="manifiesto-titulo">
+    <section class="section section--amarillo manifesto" aria-labelledby="manifiesto-titulo">
       <div class="container grid">
         <h2 class="manifesto__title display" id="manifiesto-titulo">Moda con sentido.</h2>
         <div class="manifesto__points">
@@ -139,7 +142,7 @@
           <p><strong>Sin el guion del fast fashion.</strong> Cuidas el planeta y tu bolsillo, y el significado de cada prenda lo pones tú.</p>
         </div>
         <figure class="manifesto__media photo">
-          <img src="img/fotos/pared-moda-con-sentido-480.webp" width="480" height="597" loading="lazy" alt="Pared amarilla del showroom con la frase Moda con sentido">
+          <img src="img/fotos/muro-moda-con-sentido-1080.webp" srcset="img/fotos/muro-moda-con-sentido-640.webp 640w, img/fotos/muro-moda-con-sentido-1080.webp 1080w" sizes="(min-width: 980px) 22vw, (min-width: 640px) 40vw, 100vw" width="1080" height="1440" loading="lazy" alt="Pared amarilla del showroom con la frase Moda con sentido, sobre una mesa con zapatos, bolsas y accesorios">
           <figcaption>La frase está pintada en nuestra pared.</figcaption>
         </figure>
       </div>
@@ -163,14 +166,14 @@
         </div>
         <div class="how__side">
           <article class="offer">
-            <figure class="photo"><img src="img/fotos/vestidos-fiesta-480.webp" width="480" height="597" loading="lazy" alt="Vestidos de fiesta de colores en el perchero"></figure>
+            <figure class="photo"><img src="img/fotos/zapatos-rojos-1080.webp" srcset="img/fotos/zapatos-rojos-640.webp 640w, img/fotos/zapatos-rojos-1080.webp 1080w" sizes="(min-width: 980px) 30vw, (min-width: 640px) 46vw, 120px" width="1080" height="1440" loading="lazy" alt="Zapatos rojos de charol sobre una mesa del showroom"></figure>
             <div class="offer__body">
               <h3 class="display">Ven solo a comprar</h3>
               <p>No necesitas traer prendas. Piezas únicas a precios fabulosos, también con cita.</p>
             </div>
           </article>
           <article class="offer">
-            <figure class="photo"><img src="img/fotos/live-miercoles-480.webp" width="480" height="480" loading="lazy" alt="Transmisión en vivo de venta desde el showroom"></figure>
+            <figure class="photo"><img src="img/fotos/live-miercoles-720.webp" srcset="img/fotos/live-miercoles-480.webp 480w, img/fotos/live-miercoles-720.webp 720w" sizes="(min-width: 980px) 30vw, (min-width: 640px) 46vw, 120px" width="480" height="480" loading="lazy" alt="Transmisión en vivo de venta desde el showroom"></figure>
             <div class="offer__body">
               <h3 class="display">Lives de los miércoles</h3>
               <p>A las 7 pm en Instagram. Toma captura de lo que te guste y mándala por DM o WhatsApp. Todo con 15&nbsp;% de descuento.</p>
@@ -182,18 +185,18 @@
     </section>
 
     <!-- 5. Galería -->
-    <section class="section gallery" id="showroom" aria-labelledby="showroom-titulo">
+    <section class="section section--negro gallery" id="showroom" aria-labelledby="showroom-titulo">
       <div class="container grid">
         <header class="section-head gallery__head">
           <h2 class="h2 display" id="showroom-titulo">El showroom</h2>
           <p class="lead">Una casa con luz de tarde, una chimenea de piedra y percheros ordenados por talla. Así se ve antes de que llegues.</p>
         </header>
-        <figure class="photo gallery__feature"><img src="img/fotos/probadores-720.webp" srcset="img/fotos/probadores-480.webp 480w, img/fotos/probadores-720.webp 720w" sizes="(min-width: 980px) 48vw, 100vw" width="720" height="896" loading="lazy" alt="Probadores con cortinas azul cobalto y espejo de arco dorado"><figcaption>Los probadores</figcaption></figure>
-        <div class="gallery__set">
-          <figure class="photo"><img src="img/fotos/maniqui-azul-480.webp" width="480" height="597" loading="lazy" alt="Maniquí de terciopelo azul con sombrero y vestido bordado junto a la escalera"><figcaption>Looks armados</figcaption></figure>
-          <figure class="photo"><img src="img/fotos/aretes-480.webp" width="480" height="373" loading="lazy" alt="Pared amarilla con aretes y collares"><figcaption>Aretes y accesorios</figcaption></figure>
-          <figure class="photo"><img src="img/fotos/vestido-rojo-espejo-480.webp" width="480" height="597" loading="lazy" alt="Vestido de noche rojo y bufandas tejidas junto al espejo"><figcaption>Piezas únicas</figcaption></figure>
-          <figure class="photo"><img src="img/fotos/abrigos-480.webp" width="480" height="597" loading="lazy" alt="Abrigos y chamarras de temporada en el perchero"><figcaption>Abrigos de invierno</figcaption></figure>
+        <div class="gallery__strip" role="region" aria-label="Fotos del showroom" tabindex="0">
+          <figure class="photo"><img src="img/fotos/percheros-tallas-1080.webp" srcset="img/fotos/percheros-tallas-640.webp 640w, img/fotos/percheros-tallas-1080.webp 1080w" sizes="(min-width: 980px) 18vw, (min-width: 640px) 40vw, 72vw" width="1080" height="1440" loading="lazy" alt="Sala del showroom con percheros llenos de ropa"><figcaption>Percheros por talla</figcaption></figure>
+          <figure class="photo"><img src="img/fotos/maniqui-vestido-rosa-1080.webp" srcset="img/fotos/maniqui-vestido-rosa-640.webp 640w, img/fotos/maniqui-vestido-rosa-1080.webp 1080w" sizes="(min-width: 980px) 18vw, (min-width: 640px) 40vw, 72vw" width="1080" height="1440" loading="lazy" alt="Maniquí azul con vestido rosa de tul en la escalera, junto a plantas"><figcaption>Looks armados</figcaption></figure>
+          <figure class="photo"><img src="img/fotos/aretes-verdes-1080.webp" srcset="img/fotos/aretes-verdes-640.webp 640w, img/fotos/aretes-verdes-1080.webp 1080w" sizes="(min-width: 980px) 18vw, (min-width: 640px) 40vw, 72vw" width="1080" height="1440" loading="lazy" alt="Aretes verdes y rosas en un exhibidor dorado"><figcaption>Aretes y accesorios</figcaption></figure>
+          <figure class="photo"><img src="img/fotos/collares-1080.webp" srcset="img/fotos/collares-640.webp 640w, img/fotos/collares-1080.webp 1080w" sizes="(min-width: 980px) 18vw, (min-width: 640px) 40vw, 72vw" width="1080" height="1440" loading="lazy" alt="Collares de cuentas y cadenas colgados en la pared"><figcaption>Collares</figcaption></figure>
+          <figure class="photo"><img src="img/fotos/perchero-sacos-1080.webp" srcset="img/fotos/perchero-sacos-640.webp 640w, img/fotos/perchero-sacos-1080.webp 900w" sizes="(min-width: 980px) 18vw, (min-width: 640px) 40vw, 72vw" width="900" height="1600" loading="lazy" alt="Perchero con sacos y chamarras de colores"><figcaption>Piezas únicas</figcaption></figure>
         </div>
       </div>
     </section>
@@ -267,7 +270,7 @@
       <div class="container grid">
       <h2 class="h2 display faq__title" id="preguntas-titulo">Lo que más nos preguntan</h2>
       <div class="faq__list">
-        <details open><summary>¿Necesito sacar cita?</summary><p>Sí. Agéndala en esta página o escríbenos por DM o por WhatsApp al 55 4898 3349.</p></details>
+        <details open><summary>¿Necesito sacar cita?</summary><p>Sí. Agéndala en esta página o escríbenos por DM o por WhatsApp al 55&nbsp;4898&nbsp;3349.</p></details>
         <details><summary>¿Cuántas prendas puedo llevar?</summary><p>Hasta 20 prendas por visita, en perfecto estado.</p></details>
         <details><summary>¿Cuánto cuesta el intercambio?</summary><p>La cuota de intercambio es de $330.</p></details>
         <details><summary>¿Qué tipo de prendas reciben?</summary><p>Ropa, zapatos, bolsas y accesorios de mujer, en perfecto estado. No recibimos ropa de hombre ni de niños.</p></details>
@@ -295,7 +298,7 @@
           </div>
         </div>
         <div class="location__media">
-          <figure class="photo location__door"><img src="img/fotos/puerta-amarilla-480.webp" width="480" height="597" loading="lazy" alt="La puerta amarilla de la entrada del showroom"><figcaption>La entrada</figcaption></figure>
+          <figure class="photo location__door"><img src="img/fotos/puerta-amarilla-720.webp" srcset="img/fotos/puerta-amarilla-480.webp 480w, img/fotos/puerta-amarilla-720.webp 720w" sizes="(min-width: 980px) 22vw, (min-width: 640px) 40vw, 100vw" width="480" height="597" loading="lazy" alt="La puerta amarilla de la entrada del showroom"><figcaption>La entrada</figcaption></figure>
           <div class="map">
             <iframe title="Mapa de Ropamina en Cuicuilco 38, Letrán Valle" src="https://www.google.com/maps?q=Ropamina+closet,+Cuicuilco+38,+Letr%C3%A1n+Valle,+03650+Ciudad+de+M%C3%A9xico&amp;hl=es&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
