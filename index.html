@@ -186,7 +186,7 @@
           <h2 class="h2 display" id="showroom-titulo">El showroom</h2>
           <p class="lead">Percheros ordenados por talla, looks armados en la escalera y una pared llena de accesorios. Así se ve antes de que llegues.</p>
         </header>
-        <div class="moodboard">
+        <div class="moodboard" role="region" aria-label="Fotos del showroom" tabindex="0">
           <figure class="photo"><img src="img/fotos/percheros-tallas-1080.webp" srcset="img/fotos/percheros-tallas-640.webp 640w, img/fotos/percheros-tallas-1080.webp 1080w" sizes="(min-width: 980px) 18vw, (min-width: 640px) 40vw, 72vw" width="1080" height="1440" loading="lazy" alt="Sala del showroom con percheros llenos de ropa"><figcaption>Percheros por talla</figcaption></figure>
           <figure class="photo"><img src="img/fotos/maniqui-vestido-rosa-1080.webp" srcset="img/fotos/maniqui-vestido-rosa-640.webp 640w, img/fotos/maniqui-vestido-rosa-1080.webp 1080w" sizes="(min-width: 980px) 18vw, (min-width: 640px) 40vw, 72vw" width="1080" height="1440" loading="lazy" alt="Maniquí azul con vestido rosa de tul en la escalera, junto a plantas"><figcaption>Looks armados</figcaption></figure>
           <figure class="photo"><img src="img/fotos/aretes-verdes-1080.webp" srcset="img/fotos/aretes-verdes-640.webp 640w, img/fotos/aretes-verdes-1080.webp 1080w" sizes="(min-width: 980px) 18vw, (min-width: 640px) 40vw, 72vw" width="1080" height="1440" loading="lazy" alt="Aretes verdes y rosas en un exhibidor dorado"><figcaption>Aretes y accesorios</figcaption></figure>
@@ -200,18 +200,20 @@
     <section class="section section--amarillo booking" id="cita" aria-labelledby="cita-titulo">
       <div class="container grid">
         <div class="booking__info">
-          <h2 class="h2 display" id="cita-titulo">Aparta tu visita.</h2>
+          <h2 class="h2 display" id="cita-titulo">Agenda tu visita.</h2>
           <p class="lead booking__lead">Elige a qué vienes, el día y la hora. Te mandamos a WhatsApp con el mensaje listo; tu cita queda apartada cuando te contestamos.</p>
-          <p class="status status--pill"><span class="status__dot" aria-hidden="true"></span><span data-abierto>Horario de lunes a sábado</span></p>
-          <table class="hours">
-            <caption>Horario del showroom</caption>
-            <tbody data-horario>
-              <tr><th scope="row">Lunes a viernes</th><td>10:00–14:00 y 16:00–18:00</td></tr>
-              <tr><th scope="row">Sábado</th><td>10:00–14:00</td></tr>
-              <tr><th scope="row">Domingo</th><td>Cerrado</td></tr>
-            </tbody>
-          </table>
-          <p class="booking__alt">¿Prefieres escribirnos directo? <a href="https://wa.me/525548983349" target="_blank" rel="noopener">WhatsApp 55 4898 3349</a></p>
+          <div class="booking__datos">
+            <p class="status status--pill"><span class="status__dot" aria-hidden="true"></span><span data-abierto>Horario de lunes a sábado</span></p>
+            <table class="hours">
+              <caption>Horario del showroom</caption>
+              <tbody data-horario>
+                <tr><th scope="row">Lunes a viernes</th><td>10:00–14:00 y 16:00–18:00</td></tr>
+                <tr><th scope="row">Sábado</th><td>10:00–14:00</td></tr>
+                <tr><th scope="row">Domingo</th><td>Cerrado</td></tr>
+              </tbody>
+            </table>
+            <p class="booking__alt">¿Prefieres escribirnos directo? <a href="https://wa.me/525548983349" target="_blank" rel="noopener">WhatsApp 55 4898 3349</a> <a href="https://www.instagram.com/ropamina_closet/" target="_blank" rel="noopener">Instagram @ropamina_closet</a></p>
+          </div>
         </div>
 
         <form class="booking-form" id="form-cita" novalidate aria-labelledby="form-cita-titulo">
@@ -240,7 +242,7 @@
           <div class="booking-form__col">
           <fieldset class="field field--hora">
             <legend>Elige la hora</legend>
-            <div class="slots" data-horas aria-live="polite"><p class="hint">Primero elige un día en el calendario y aquí aparecen sus horarios.</p></div>
+            <div class="slots" data-horas aria-live="polite"><p class="hint">Elige un día primero.</p></div>
           </fieldset>
 
           <div class="field field--nombre">
@@ -255,9 +257,8 @@
           <p class="form-error" id="error-cita" role="alert" hidden></p>
           <button class="btn btn--wa" type="submit">
             <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l2.2-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>
-            Solicitar por WhatsApp
+            Enviar solicitud a WhatsApp
           </button>
-          <p class="form-note">Se abre WhatsApp con tu mensaje listo. Es una solicitud: tu lugar queda apartado cuando Ropamina te contesta.</p>
           </div>
           <noscript><p class="form-note">Para usar el calendario activa JavaScript, o <a href="https://wa.me/525548983349">escríbenos por WhatsApp</a>.</p></noscript>
         </form>
@@ -299,6 +300,7 @@
         </div>
         <div class="location__media">
           <div class="map">
+            <a class="map__link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ropamina+closet,+Cuicuilco+38,+Letr%C3%A1n+Valle,+Ciudad+de+M%C3%A9xico" target="_blank" rel="noopener" aria-label="Abrir el mapa con la ruta a Ropamina"><span>Abrir mapa ↗</span></a>
             <iframe title="Mapa de Ropamina en Cuicuilco 38, Letrán Valle" src="https://www.google.com/maps?q=Ropamina+closet,+Cuicuilco+38,+Letr%C3%A1n+Valle,+03650+Ciudad+de+M%C3%A9xico&amp;hl=es&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
         </div>

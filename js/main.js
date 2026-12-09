@@ -46,6 +46,7 @@
         var k = Math.min((t - t0) / DURACION, 1), suave = 1 - Math.pow(1 - k, 3);
         contador.textContent = k < 1 ? Math.max(1, Math.round(meta * suave)).toLocaleString('es-MX') : final;
         if (k < 1) requestAnimationFrame(paso);
+        else contador.parentNode.classList.add('is-listo'); // al terminar, el dato da un pequeño salto
       })(performance.now());
     }, { threshold: 0.6 });
     obs.observe(contador);
@@ -72,10 +73,24 @@
   var turnos = cerradoHoy ? [] : turnosDe(ahora.dia);
   var actual = turnos.find(function (t) { return ahora.minutos >= t[0] && ahora.minutos < t[1]; });
   var siguiente = turnos.find(function (t) { return ahora.minutos < t[0]; });
-  var texto = actual ? 'Abierto ahora, cierra a las ' + aTexto(actual[1])
-    : siguiente ? 'Cerrado ahora, abre a las ' + aTexto(siguiente[0]) : 'Cerrado ahora';
-  document.querySelectorAll('[data-abierto]').forEach(function (el) { el.textContent = texto; });
-  document.querySelectorAll('.status--pill').forEach(function (el) { el.classList.toggle('is-open', !!actual); });
+  // "Abierto" + "Cierra a las…", o "Cerrado" (en rojo) + "Abre a las…" si todavía abre más tarde hoy.
+  var estado = actual ? 'Abierto' : 'Cerrado';
+  var detalle = actual ? 'Cierra a las ' + aTexto(actual[1]) : siguiente ? 'Abre a las ' + aTexto(siguiente[0]) : '';
+  document.querySelectorAll('[data-abierto]').forEach(function (el) {
+    el.textContent = '';
+    var e = document.createElement('strong');
+    e.className = 'status__estado';
+    e.textContent = estado;
+    el.append(e);
+    if (detalle) {
+      var d = document.createElement('span');
+      d.className = 'status__detalle';
+      d.textContent = detalle;
+      el.append(' ', d);
+    }
+    var cont = el.closest('.status');
+    if (cont) { cont.classList.toggle('is-open', !!actual); cont.classList.toggle('is-closed', !actual); }
+  });
 
   /* ---------- Tabla de horario desde datos.js ---------- */
   var NOMBRES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];

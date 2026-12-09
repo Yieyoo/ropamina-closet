@@ -119,7 +119,7 @@
     el.horas.textContent = '';
     if (state.dia === null) {
       var p = document.createElement('p'); p.className = 'hint';
-      p.textContent = 'Primero elige un día en el calendario y aquí aparecen sus horarios.';
+      p.textContent = 'Elige un día primero.';
       el.horas.append(p); return;
     }
     horarios(state.dia).forEach(function (m) {
