@@ -20,10 +20,10 @@
   }
 
   /* ---------- Video de la comunidad ----------
-   * Siempre en reproducción, en bucle, sin sonido y más lento que el original. */
+   * Siempre en reproducción, en bucle, sin sonido y a 40 % de la velocidad original. */
   var video = document.querySelector('[data-video-auto]');
   if (video) {
-    var VELOCIDAD = 0.6;
+    var VELOCIDAD = 0.4;
     var lento = function () { video.defaultPlaybackRate = VELOCIDAD; video.playbackRate = VELOCIDAD; };
     var play = function () { lento(); var r = video.play(); if (r && r.catch) r.catch(function () {}); };
     video.addEventListener('loadedmetadata', lento);
@@ -32,7 +32,7 @@
   }
 
   /* ---------- Contador de seguidores ----------
-   * Al aparecer en pantalla sube de 1 a 30,800 y termina en el texto original ("30.8 mil"). */
+   * Al aparecer en pantalla sube de 1 a 5,000 y termina en el texto original ("+ de 5,000"). */
   var contador = document.querySelector('[data-contar]');
   if (contador && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     var meta = Number(contador.dataset.contar), final = contador.textContent, DURACION = 2000;

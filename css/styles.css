@@ -77,7 +77,12 @@
   /* Texturas de fondo (SVG/CSS, sin archivos extra) */
   --grano: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --puntos: radial-gradient(rgba(0, 0, 0, .09) 1.2px, transparent 1.7px) 0 0 / 16px 16px;
-  --rombos: repeating-linear-gradient(45deg, rgba(255, 255, 255, .055) 0 1px, transparent 1px 34px), repeating-linear-gradient(-45deg, rgba(255, 255, 255, .055) 0 1px, transparent 1px 34px);
+  --papel: #F5EEE1;
+  /* Manchas suaves de papel (baja frecuencia) + grano fino más marcado. */
+  --fibra: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.01' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .22 0 0 0 .22 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --grano-papel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* Negro con luz de estudio desde la esquina superior derecha. */
+  --estudio: radial-gradient(ellipse at 80% 15%, #343434 0%, #141414 45%, #000 85%);
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 @media (max-width: 639px) { :root { --t-cuerpo: 16px; } }
@@ -103,9 +108,9 @@ a { color: inherit; }
 .section { padding-block: var(--seccion); }
 .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap-bloque) var(--gap); }
 @media (min-width: 980px) { .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
-.section { background: var(--grano), var(--blanco); }
+.section { background: var(--grano-papel), var(--fibra) center / cover no-repeat, var(--papel); }
 .section--amarillo { background: var(--puntos), var(--grano), var(--amarillo); }
-.section--negro { background: var(--rombos), var(--negro); color: var(--blanco); }
+.section--negro { background: var(--grano), var(--estudio), var(--negro); color: var(--blanco); }
 /* Escritorio: cada sección ocupa una pantalla y centra su contenido. */
 @media (min-width: 980px) and (min-height: 640px) {
   .intro, .manifesto, .how, .gallery, .booking, .faq, .location { min-height: calc(100svh - var(--header)); display: grid; align-content: center; }
@@ -186,7 +191,7 @@ a { color: inherit; }
 .intro__text { display: grid; gap: var(--s2); max-width: 34em; }
 .intro__video { position: relative; }
 .intro__video video { display: block; width: 100%; height: auto; aspect-ratio: var(--r-retrato); object-fit: cover; background: var(--negro); }
-.contador { font-weight: 700; font-size: 1.25em; font-variant-numeric: tabular-nums; }
+.contador { font-weight: 700; font-size: 1.25em; }
 .facts { list-style: none; padding: 0; border-top: var(--linea); font-size: var(--t-meta); }
 .facts li { padding: 12px 0; border-bottom: var(--linea); }
 @media (max-width: 979px) { .intro__media { order: 2; } .intro__body { display: contents; } .intro__statement { order: 1; margin-top: 0; } .intro__text { order: 3; } .facts { order: 4; } }
@@ -211,30 +216,34 @@ a { color: inherit; }
 }
 
 /* ---------- 3. Moda con sentido ---------- */
+/* La foto del showroom va de fondo, grande y difuminada, y se funde con el amarillo. */
+.manifesto { position: relative; overflow: hidden; isolation: isolate; }
+.manifesto__bg { position: absolute; z-index: -1; inset: 0 0 auto; height: 380px; overflow: hidden; }
+.manifesto__bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; filter: blur(2.5px) saturate(1.1); transform: scale(1.06); }
+.manifesto__bg::after { content: ""; position: absolute; inset: 0; background: var(--puntos), linear-gradient(to bottom, rgba(242, 211, 0, .15) 0%, rgba(242, 211, 0, .35) 45%, var(--amarillo) 100%); }
+.manifesto .container { padding-top: 250px; }
 .manifesto__title { font-size: var(--t-manifiesto); line-height: .88; letter-spacing: -.02em; }
 .manifesto__points { display: grid; gap: var(--s3); align-content: start; }
 .manifesto__points p { max-width: 34em; }
-.manifesto__media { max-width: 420px; }
-.manifesto__media img { object-position: 50% 0; } /* que se lea la frase del muro */
-@media (max-width: 639px) { .manifesto__media img { aspect-ratio: var(--r-horizontal); } }
 @media (min-width: 640px) and (max-width: 979px) {
-  .manifesto .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
-  .manifesto__title { grid-column: 1 / -1; }
-  .manifesto__media { max-width: none; }
+  .manifesto__bg { height: 460px; }
+  .manifesto .container { padding-top: 320px; }
+  .manifesto__points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 }
 @media (min-width: 980px) {
-  .manifesto__title { grid-column: 1 / span 9; grid-row: 1; margin-top: -.06em; }
-  /* La foto ocupa la altura del título más los tres puntos: arriba y abajo cierran con ellos. */
-  .manifesto__media { grid-column: 10 / span 3; grid-row: 1 / span 2; max-width: none; display: flex; flex-direction: column; }
-  .manifesto__media img { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
-  .manifesto__points { grid-column: 1 / span 9; grid-row: 2; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .manifesto__bg { inset: 0 0 0 auto; width: 60%; height: auto; }
+  .manifesto__bg img { object-position: 50% 45%; }
+  .manifesto__bg::after { background: var(--puntos), linear-gradient(to right, var(--amarillo) 0%, var(--amarillo) 4%, rgba(242, 211, 0, .7) 24%, rgba(242, 211, 0, .12) 60%, rgba(242, 211, 0, 0) 100%); }
+  .manifesto .container { padding-top: 0; }
+  .manifesto__title { grid-column: 1 / span 7; margin-top: -.06em; }
+  .manifesto__points { grid-column: 1 / span 5; }
 }
 
 /* ---------- 4. Cómo funciona ---------- */
 /* Los cuatro pasos son tarjetas iguales: 1 y 2 amarillas, 3 y 4 negras. */
 .steps { list-style: none; padding: 0; display: grid; gap: var(--s2); }
 .step { display: grid; grid-template-rows: auto 1fr; gap: var(--s2); padding: var(--s4); background: var(--puntos), var(--amarillo); }
-.step:nth-child(n+3) { background: var(--rombos), var(--negro); color: var(--blanco); }
+.step:nth-child(n+3) { background: var(--grano), var(--estudio), var(--negro); color: var(--blanco); }
 .step__n { font-size: 64px; line-height: .8; }
 .step h3 { font-size: 20px; line-height: 1.25; margin-bottom: 6px; }
 .step p { color: var(--texto-2); font-size: var(--t-meta); line-height: 1.5; }
@@ -242,7 +251,7 @@ a { color: inherit; }
 .step:nth-child(n+3) .step__n { color: var(--amarillo); }
 /* Ofertas: recuadros de texto con borde, sin foto. */
 .how__side { display: grid; gap: var(--s2); align-content: start; }
-.offer { display: grid; gap: var(--s1); justify-items: start; padding: var(--s3); border: 1.5px solid var(--negro); background: var(--blanco); }
+.offer { display: grid; gap: var(--s1); justify-items: start; padding: var(--s3); border: 1.5px solid var(--negro); background: #FCF8F0; }
 .offer h3 { font-size: var(--t-h3); line-height: 1.1; }
 .offer__body { display: grid; gap: var(--s1); justify-items: start; }
 .offer__body p { font-size: var(--t-meta); line-height: 1.5; }
@@ -394,16 +403,21 @@ a { color: inherit; }
 .faq__list { border-bottom: 1px solid rgba(255, 255, 255, .45); }
 .faq details[open] summary { color: var(--amarillo); }
 .faq details { border-top: 1px solid rgba(255, 255, 255, .45); }
-.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s2); padding: 16px 0; min-height: 44px; font-weight: 700; font-size: 18px; }
+.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: var(--s2); padding: 18px 0; min-height: 44px; font-family: var(--display); font-weight: 400; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; font-family: var(--display); font-size: 30px; font-weight: 400; line-height: 1; }
 .faq details[open] summary::after { content: "–"; }
-.faq details p { padding-bottom: var(--s3); color: #D6D6D6; max-width: 38em; }
+.faq details p { padding-bottom: var(--s3); color: #DCDCDC; max-width: 38em; font-size: 18px; line-height: 1.55; }
+/* Foto tipo polaroid con cinta amarilla, como el moodboard del showroom. */
+.faq__foto { position: relative; justify-self: start; width: min(100%, 420px); background: var(--blanco); padding: 10px; transform: rotate(-2deg); box-shadow: 0 18px 40px rgba(0, 0, 0, .5); }
+.faq__foto::before { content: ""; position: absolute; top: -12px; left: 50%; width: 90px; height: 24px; margin-left: -45px; background: var(--amarillo); transform: rotate(-4deg); }
+.faq__foto img { width: 100%; aspect-ratio: var(--r-horizontal); object-fit: cover; }
 @media (min-width: 980px) {
-  .faq .grid { align-items: center; }
-  .faq__title { grid-column: 1 / span 5; max-width: 9ch; }
-  .faq__list { grid-column: 7 / span 6; }
-  .faq summary { font-size: 19px; }
+  .faq .grid { grid-template-rows: auto auto; row-gap: var(--s5); }
+  .faq__title { grid-column: 1 / span 5; grid-row: 1; align-self: end; }
+  .faq__foto { grid-column: 1 / span 4; grid-row: 2; align-self: start; }
+  .faq__foto img { max-height: calc(var(--alto) - 220px); }
+  .faq__list { grid-column: 6 / span 7; grid-row: 1 / span 2; align-self: center; }
 }
 
 /* ---------- 8. Ubicación ---------- */
@@ -432,7 +446,7 @@ a { color: inherit; }
 .footer__links a { padding: var(--s1) 0; }
 .footer__cta { color: var(--amarillo); font-weight: 700; }
 .footer__credit { width: 100%; color: #B5B5B5; font-size: var(--t-mini); }
-.footer { background: var(--rombos), var(--negro); }
+.footer { background: var(--negro); } /* el footer va liso */
 @media (max-width: 639px) { .footer__links { display: grid; grid-template-columns: repeat(2, max-content); column-gap: var(--s5); } }
 
 /* ---------- Movimiento ---------- */
