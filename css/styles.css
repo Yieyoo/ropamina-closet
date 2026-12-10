@@ -303,27 +303,50 @@ a { color: inherit; }
 /* Cinta amarilla, igual que la de "2ND CLOSET" del footer. */
 .moodboard .photo::before { content: ""; position: absolute; z-index: 1; top: -12px; left: 50%; width: 84px; height: 24px; margin-left: -42px; background: var(--amarillo); opacity: .92; transform: rotate(-4deg); box-shadow: 0 1px 2px rgba(0, 0, 0, .2); }
 .moodboard .photo:nth-child(1) { grid-column: 1 / -1; transform: rotate(-1.5deg); }
-.moodboard .photo:nth-child(1) img { aspect-ratio: var(--r-horizontal); }
+.moodboard .photo:nth-child(1) img, .moodboard .photo:nth-child(12) img { aspect-ratio: var(--r-horizontal); }
+.moodboard .photo:nth-child(12) { grid-column: 1 / -1; }
+/* Cada polaroid con su propio giro. */
 .moodboard .photo:nth-child(2) { transform: rotate(2.5deg); }
 .moodboard .photo:nth-child(3) { transform: rotate(-2deg); }
 .moodboard .photo:nth-child(4) { transform: rotate(-3deg); }
 .moodboard .photo:nth-child(5) { transform: rotate(2deg); }
+.moodboard .photo:nth-child(6) { transform: rotate(-2.5deg); }
+.moodboard .photo:nth-child(7) { transform: rotate(3deg); }
+.moodboard .photo:nth-child(8) { transform: rotate(-1.5deg); }
+.moodboard .photo:nth-child(9) { transform: rotate(2deg); }
+.moodboard .photo:nth-child(10) { transform: rotate(-3deg); }
+.moodboard .photo:nth-child(11) { transform: rotate(1.5deg); }
+.moodboard .photo:nth-child(12) { transform: rotate(-1deg); }
 .moodboard .photo:nth-child(even)::before { transform: rotate(5deg); }
 .moodboard .photo:hover { transform: rotate(0) scale(1.03); z-index: 5; }
-@media (min-width: 640px) and (max-width: 979px) { .moodboard { grid-template-columns: repeat(3, minmax(0, 1fr)); } .moodboard .photo:nth-child(1) { grid-column: span 2; grid-row: span 2; } .moodboard .photo:nth-child(1) img { aspect-ratio: auto; height: 100%; } }
-@media (min-width: 980px) {
-  .gallery .grid { align-items: center; }
-  .gallery__head { grid-column: 1 / span 4; position: relative; z-index: 2; }
-  /* Fotos separadas: percheros grande a la izquierda y las otras cuatro en 2 × 2, cada una con su giro. */
-  .moodboard { grid-column: 5 / span 8; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 28px 26px; height: min(640px, var(--alto)); padding: var(--s3) var(--s1); }
+/* Tableta y escritorio: las fotos llenan su celda (la imagen se estira y se recorta con object-fit). */
+@media (min-width: 640px) {
   .moodboard .photo { display: flex; flex-direction: column; padding: 10px 10px 42px; }
-  .moodboard .photo img { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
-  .moodboard .photo:nth-child(1) { grid-column: 1 / span 4; grid-row: 1 / span 2; transform: rotate(-2deg); margin: 0; }
-  .moodboard .photo:nth-child(1) img { aspect-ratio: auto; }
-  .moodboard .photo:nth-child(2) { grid-column: 5 / span 2; grid-row: 1; transform: rotate(3deg); margin: 0; }
-  .moodboard .photo:nth-child(5) { grid-column: 7 / span 2; grid-row: 1; transform: rotate(-2.5deg); margin: 0; }
-  .moodboard .photo:nth-child(3) { grid-column: 5 / span 2; grid-row: 2; transform: rotate(-3deg); margin: 0; }
-  .moodboard .photo:nth-child(4) { grid-column: 7 / span 2; grid-row: 2; transform: rotate(2.5deg); margin: 0; }
+  .moodboard .photo img, .moodboard .photo:nth-child(1) img, .moodboard .photo:nth-child(12) img { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+}
+@media (min-width: 640px) and (max-width: 979px) {
+  .moodboard { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 40vw; gap: 36px 24px; }
+  .moodboard .photo:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  .moodboard .photo:nth-child(2) { grid-row: span 2; }
+  .moodboard .photo:nth-child(12) { grid-column: 1 / -1; }
+}
+@media (min-width: 980px) {
+  /* Título arriba y el collage a todo lo ancho debajo: dos bloques de 12 columnas, uno espejo del otro. */
+  .gallery__head { grid-column: 1 / span 7; position: relative; z-index: 2; }
+  .moodboard { grid-column: 1 / -1; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(260px, 22vw, 330px); gap: 40px 28px; padding: var(--s3) var(--s1) var(--s2); }
+  .moodboard .photo { margin: 0; }
+  .moodboard .photo:nth-child(1)  { grid-column: 1 / span 5;  grid-row: 1 / span 2; transform: rotate(-1.5deg); }
+  .moodboard .photo:nth-child(2)  { grid-column: 6 / span 3;  grid-row: 1 / span 2; }
+  .moodboard .photo:nth-child(3)  { grid-column: 9 / span 2;  grid-row: 1; }
+  .moodboard .photo:nth-child(4)  { grid-column: 11 / span 2; grid-row: 1; }
+  .moodboard .photo:nth-child(5)  { grid-column: 9 / span 2;  grid-row: 2; }
+  .moodboard .photo:nth-child(6)  { grid-column: 11 / span 2; grid-row: 2; }
+  .moodboard .photo:nth-child(7)  { grid-column: 1 / span 2;  grid-row: 3; }
+  .moodboard .photo:nth-child(8)  { grid-column: 3 / span 2;  grid-row: 3; }
+  .moodboard .photo:nth-child(9)  { grid-column: 1 / span 2;  grid-row: 4; }
+  .moodboard .photo:nth-child(10) { grid-column: 3 / span 2;  grid-row: 4; }
+  .moodboard .photo:nth-child(11) { grid-column: 5 / span 3;  grid-row: 3 / span 2; }
+  .moodboard .photo:nth-child(12) { grid-column: 8 / span 5;  grid-row: 3 / span 2; }
 }
 
 /* ---------- 6. Citas ---------- */
@@ -586,18 +609,20 @@ a { color: inherit; }
   .offer .link { font-size: 14px; text-underline-offset: 4px; }
 
   /* Showroom: baraja de polaroids. Al tocar, la de arriba sale y aparece la siguiente (js/main.js). */
-  .moodboard { display: block; position: relative; height: 350px; padding: 0; margin-top: var(--s2); cursor: pointer; -webkit-tap-highlight-color: transparent; }
-  .moodboard .photo { position: absolute; left: 50%; top: 10px; width: 62%; margin: 0; padding: 7px 7px 34px; display: block; transform-origin: 50% 80%; transition: transform .45s var(--ease), opacity .35s ease; }
-  .moodboard .photo img, .moodboard .photo:nth-child(1) img { aspect-ratio: var(--r-retrato); width: 100%; height: auto; object-fit: cover; }
+  .moodboard { display: block; position: relative; height: calc(min(78vw, 340px) * 5 / 4 + 60px); padding: 0; margin-top: var(--s2); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .moodboard .photo { position: absolute; left: 50%; top: 10px; width: min(78%, 340px); margin: 0; padding: 8px 8px 38px; display: block; transform-origin: 50% 80%; transition: transform .45s var(--ease), opacity .35s ease; }
+  .moodboard .photo img, .moodboard .photo:nth-child(1) img, .moodboard .photo:nth-child(12) img { aspect-ratio: var(--r-retrato); width: 100%; height: auto; object-fit: cover; }
   /* Todas las cartas del mismo tamaño. */
   .moodboard .photo figcaption { left: 10px; right: 10px; bottom: 9px; font-size: 13px; }
+  /* Con la baraja activa (js/main.js) solo se ven las 4 de arriba; las demás no se descargan hasta que les toca. */
+  .moodboard[role="button"] .photo { display: none; }
+  .moodboard .photo[data-pos="0"], .moodboard .photo[data-pos="1"], .moodboard .photo[data-pos="2"], .moodboard .photo[data-pos="3"] { display: block; }
   .moodboard .photo[data-pos="0"] { transform: translateX(-50%) rotate(-2deg); z-index: 5; }
   .moodboard .photo[data-pos="1"] { transform: translateX(-46%) rotate(4deg); z-index: 4; }
   .moodboard .photo[data-pos="2"] { transform: translateX(-54%) rotate(-6deg); z-index: 3; }
   .moodboard .photo[data-pos="3"] { transform: translateX(-50%) rotate(7deg); z-index: 2; }
-  .moodboard .photo[data-pos="4"] { transform: translateX(-50%) rotate(-8deg); z-index: 1; }
   .moodboard .photo.se-va { transform: translateX(40%) rotate(18deg); opacity: 0; }
-  .baraja__pista { display: block; margin-top: var(--s2); text-align: center; color: #CFCFCF; font-size: 14px; }
+  .baraja__pista { display: block; margin-top: calc(-1 * var(--s3)); text-align: center; color: #CFCFCF; font-size: 14px; }
 
   /* Citas: título arriba; horario a la izquierda y formulario compacto a la derecha. */
   /* Un solo recuadro blanco: horario a la izquierda y formulario a la derecha, del mismo alto. */
