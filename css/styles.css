@@ -197,6 +197,7 @@ a { color: inherit; }
 /* Trazo amarillo tipo marcador detrás de "piezas únicas". */
 .resaltado { background: linear-gradient(transparent 55%, var(--amarillo) 55%, var(--amarillo) 92%, transparent 92%); color: inherit; padding: 0 .08em; font-weight: 700; white-space: nowrap; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .intro__video { position: relative; }
+.intro__titulo, .intro__corto { display: none; }
 /* Imagen animada (WebP) de la comunidad: se mueve siempre, también con ahorro de batería. */
 .intro__video img { display: block; width: 100%; height: auto; aspect-ratio: var(--r-retrato); object-fit: cover; background: var(--negro); transform: none !important; }
 .contador { font-weight: 700; font-size: 1.25em; }
@@ -538,6 +539,11 @@ a { color: inherit; }
   .facts li:first-child { background: var(--puntos), var(--amarillo); padding: 12px; border: 0; margin-bottom: 4px; }
   .contador { display: block; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1; margin-bottom: 6px; white-space: nowrap; }
   .intro__text { grid-column: 1 / -1; grid-row: 1; gap: var(--s1); font-size: 20px; line-height: 1.4; text-align: center; margin-inline: auto; padding: 0 var(--s1); }
+  /* En celular la frase larga se cambia por un título corto (letra elegante) y una línea breve. */
+  .intro__largo { display: none; }
+  .intro__titulo { display: block; font-family: var(--display); font-weight: 400; font-size: 38px; line-height: 1.05; text-wrap: balance; }
+  .intro__titulo .resaltado { font-weight: 400; }
+  .intro__corto { display: block; font-size: 16px; line-height: 1.4; font-weight: 400; }
 
   /* Moda con sentido, versión corta: título sobre la foto y solo las tres frases en negritas. */
   .manifesto { padding-block: var(--s5); }

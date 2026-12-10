@@ -3,6 +3,18 @@
   'use strict';
   var D = window.ROPAMINA;
 
+  /* ---------- Siempre iniciar arriba ----------
+     El navegador recuerda dónde se quedó el scroll al recargar o volver a abrir la página.
+     Lo desactivamos para que siempre empiece desde arriba, aunque la dirección traiga una sección (#citas). */
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  function irArriba() {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+    window.scrollTo(0, 0);
+  }
+  irArriba();
+  window.addEventListener('load', irArriba);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) irArriba(); });
+
   /* ---------- Menú móvil ---------- */
   var toggle = document.querySelector('.nav__toggle');
   var menu = document.getElementById('menu');

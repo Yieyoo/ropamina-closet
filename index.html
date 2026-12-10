@@ -26,9 +26,9 @@
   <link rel="preload" href="fonts/gloock-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/zalando-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" imagesrcset="img/fotos/maniqui-abrigo-amarillo-640.webp 640w, img/fotos/maniqui-abrigo-amarillo-1080.webp 1080w" imagesizes="(min-width: 980px) 50vw, 100vw">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=2">
   <script defer src="js/datos.js"></script>
-  <script defer src="js/main.js"></script>
+  <script defer src="js/main.js?v=2"></script>
   <script defer src="js/citas.js"></script>
   <script type="application/ld+json">
   {
@@ -112,7 +112,10 @@
         </figure>
         <div class="intro__body">
           <div class="intro__text">
-            <p>Llevamos dos años armando una comunidad que prefiere <mark class="resaltado">piezas únicas</mark> y le da una segunda vida a la ropa que ya no usa.</p>
+            <p class="intro__largo">Llevamos dos años armando una comunidad que prefiere <mark class="resaltado">piezas únicas</mark> y le da una segunda vida a la ropa que ya no usa.</p>
+            <!-- Versión corta solo para celular. -->
+            <p class="intro__titulo">Una comunidad de <mark class="resaltado">piezas únicas</mark></p>
+            <p class="intro__corto">Dos años dándole segunda vida a la ropa.</p>
             <!-- PENDIENTE: historia de la fundadora y su foto. -->
           </div>
           <ul class="facts">
