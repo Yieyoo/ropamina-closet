@@ -144,7 +144,12 @@
       var tr = document.createElement('tr');
       var th = document.createElement('th'); th.scope = 'row';
       th.textContent = g.desde === g.hasta ? NOMBRES[g.desde] : NOMBRES[g.desde] + ' a ' + NOMBRES[g.hasta].toLowerCase();
-      var td = document.createElement('td'); td.textContent = g.texto;
+      // Cada horario va en su propio bloque para que no se parta a la mitad (p. ej. "16:00–" / "18:00").
+      var td = document.createElement('td');
+      g.texto.split(' y ').forEach(function (r, i) {
+        if (i) td.append(' y ');
+        var sp = document.createElement('span'); sp.className = 'hours__rango'; sp.textContent = r; td.append(sp);
+      });
       tr.append(th, td); tbody.append(tr);
     });
   }

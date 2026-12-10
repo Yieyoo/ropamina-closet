@@ -325,7 +325,6 @@ a { color: inherit; }
 .booking__datos .status--pill { background: none; padding: 0; color: var(--blanco); font-size: var(--t-meta); }
 .booking__datos .hours caption { color: var(--amarillo); }
 .booking__datos .hours th, .booking__datos .hours td { border-color: rgba(255, 255, 255, .35) !important; }
-.booking__datos .booking__alt a { color: var(--amarillo); }
 .status--pill { justify-self: start; background: var(--negro); color: var(--blanco); padding: 9px 13px; font-weight: 700; font-size: var(--t-meta); }
 .status--pill .status__dot { background: var(--amarillo); }
 .status--pill.is-open .status__dot { background: var(--verde-abierto); }
@@ -337,9 +336,14 @@ a { color: inherit; }
 .hours tr:last-child th, .hours tr:last-child td { border-bottom: var(--linea); }
 .hours th { text-align: left; font-weight: 500; padding-right: var(--s2); }
 .hours td { text-align: right; }
-.booking__alt { font-size: var(--t-meta); }
-.booking__alt a { font-weight: 700; white-space: nowrap; text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.booking__alt a + a { display: block; width: max-content; margin-top: 6px; }
+.hours__rango { white-space: nowrap; }
+/* Escribirnos directo: una línea de texto y dos íconos redondos (WhatsApp e Instagram). */
+.booking__alt { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: var(--t-meta); font-weight: 700; }
+.booking__alt p { flex: 1 0 100%; }
+.booking__icono { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--amarillo); color: var(--negro); transition: transform .2s var(--ease); }
+.booking__icono:hover, .booking__icono:focus-visible { transform: scale(1.08); }
+.booking__icono svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.booking__icono .relleno { fill: currentColor; stroke: none; }
 @media (min-width: 980px) {
   .booking .grid { align-items: center; }
   .booking__info { grid-column: 1 / span 4; gap: var(--s3); }
@@ -604,15 +608,22 @@ a { color: inherit; }
   .booking__info .status--pill [data-abierto] { display: flex; flex-direction: column; }
   .booking__info .status--pill .status__detalle { font-weight: 500; }
   .booking__info .status--pill .status__detalle::before { content: none; }
-  .booking__alt { text-align: center; font-size: 13px; line-height: 1.4; }
-  .booking__alt a { display: block; margin: 6px 0 0 !important; font-size: 12px; white-space: normal; }
-  .booking__alt a + a { width: auto; }
-  .booking__alt a { white-space: normal; }
+  /* Columna negra centrada: estado, horario y los íconos de contacto. */
+  .booking__datos { text-align: center; align-items: center; }
+  .booking__datos > * { width: 100%; }
+  /* Estado centrado como los demás textos: "● Abierto" arriba y "Cierra a las…" abajo. */
+  .booking__datos .status--pill { display: block; text-align: center; }
+  .booking__datos .status--pill .status__dot { display: inline-block; vertical-align: middle; margin: -2px 6px 0 0; }
+  .booking__datos .status--pill [data-abierto] { display: inline; }
+  .booking__datos .status--pill .status__detalle { display: block; }
+  .hours caption { text-align: center; }
+  .booking__alt { justify-content: center; font-size: 12px; font-weight: 400; line-height: 1.35; }
+  .booking__alt p { opacity: .85; }
   /* Horario en una columna angosta: el día arriba y la hora abajo. */
   .hours caption { font-size: 13px; }
   .hours tr { display: block; padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, .35); }
   .hours tr:last-child { border-bottom: 1px solid rgba(255, 255, 255, .35); }
-  .hours th, .hours td { display: block; padding: 0; border: 0 !important; text-align: left; font-size: 13px; line-height: 1.35; }
+  .hours th, .hours td { display: block; padding: 0; border: 0 !important; text-align: center; font-size: 13px; line-height: 1.35; }
   .hours th { font-weight: 700; }
   .hours { font-size: 14px; }
   .hours th, .hours td { padding: 8px 0; }
