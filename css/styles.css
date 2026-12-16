@@ -245,6 +245,9 @@ html { hyphens: none; -webkit-hyphens: none; }
   .intro__body { gap: var(--s3); }
   .facts li { padding: 10px 0; }
   .intro__body { grid-column: 6 / span 7; }
+  /* Estilo revista: título grande a la izquierda y el párrafo al ancho completo, alineado con el cuadro de followers. */
+  .intro__text { max-width: none; gap: var(--s3); }
+  .intro__titulo { text-align: left; font-size: clamp(48px, 4.4vw, 68px); line-height: .96; letter-spacing: -.02em; }
   /* Datos en dos columnas con filas alineadas; el enlace cierra a todo el ancho. */
   .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); border-top: 0; border-bottom: var(--linea); }
   .facts li { border-top: var(--linea); border-bottom: 0; }
