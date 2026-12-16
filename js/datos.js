@@ -34,6 +34,6 @@ window.ROPAMINA = {
     // Días que abren con horario distinto al normal (por ejemplo, el domingo del mes).
     // Formato: '2027-01-17': [['11:00', '15:00']]. Vacío hasta que Ropamina avise.
     diasEspeciales: {},
-    motivos: ['De compras', 'A intercambio']
+    motivos: ['Comprar', 'Intercambio']
   }
 };
