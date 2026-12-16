@@ -538,7 +538,8 @@ html { hyphens: none; -webkit-hyphens: none; }
 .faq__foto img { width: 100%; aspect-ratio: var(--r-horizontal); object-fit: cover; }
 @media (min-width: 980px) {
   .faq .grid { grid-template-rows: auto auto; row-gap: var(--s5); }
-  .faq__title { grid-column: 1 / span 5; grid-row: 1; align-self: end; }
+  /* Espacio reservado a la derecha para el "?" amarillo: el texto nunca pasa por debajo de él. */
+  .faq__title { grid-column: 1 / span 5; grid-row: 1; align-self: end; padding-right: .8em; }
   .faq__foto { grid-column: 1 / span 4; grid-row: 2; align-self: start; }
   .faq__foto img { max-height: calc(var(--alto) - 220px); }
   .faq__list { grid-column: 6 / span 7; grid-row: 1 / span 2; align-self: center; }
