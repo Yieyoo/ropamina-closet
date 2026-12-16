@@ -162,6 +162,15 @@
     });
   }
 
+  /* ---------- Mapa ----------
+   * El iframe tiene loading="lazy" y solo empieza a descargar cuando ya casi lo ves.
+   * Cuando la página termina de cargar, se pide en segundo plano para que ya esté listo al llegar. */
+  var mapa = document.querySelector('.map iframe');
+  if (mapa) {
+    var cargarMapa = function () { setTimeout(function () { mapa.loading = 'eager'; }, 1200); };
+    if (document.readyState === 'complete') cargarMapa(); else window.addEventListener('load', cargarMapa);
+  }
+
   /* ---------- Año del pie ---------- */
   var anio = document.querySelector('[data-anio]');
   if (anio) anio.textContent = new Date(ahora.fecha).getUTCFullYear();

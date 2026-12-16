@@ -26,9 +26,13 @@
   <link rel="preload" href="fonts/gloock-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/zalando-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" imagesrcset="img/fotos/maniqui-abrigo-amarillo-640.webp 640w, img/fotos/maniqui-abrigo-amarillo-1080.webp 1080w" imagesizes="(min-width: 980px) 50vw, 100vw">
-  <link rel="stylesheet" href="css/styles.css?v=65">
+  <link rel="stylesheet" href="css/styles.css?v=66">
+  <!-- El mapa de Google tarda: se adelanta la conexión con sus servidores. -->
+  <link rel="preconnect" href="https://www.google.com">
+  <link rel="preconnect" href="https://maps.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://maps.googleapis.com" crossorigin>
   <script defer src="js/datos.js?v=2"></script>
-  <script defer src="js/main.js?v=6"></script>
+  <script defer src="js/main.js?v=7"></script>
   <script defer src="js/citas.js?v=4"></script>
   <script type="application/ld+json">
   {
@@ -344,6 +348,7 @@
         <div class="location__media">
           <div class="map">
             <a class="map__link" href="https://www.google.com/maps/search/?api=1&amp;query=Ropamina+closet,+Cuicuilco+38,+Letr%C3%A1n+Valle,+Benito+Ju%C3%A1rez,+03650+Ciudad+de+M%C3%A9xico" target="_blank" rel="noopener" aria-label="Ver la ubicación de Ropamina en Google Maps"><span>Abrir mapa ↗</span></a>
+            <span class="map__cargando" aria-hidden="true">Cargando mapa…</span>
             <iframe title="Mapa de Ropamina en Cuicuilco 38, Letrán Valle" src="https://www.google.com/maps?q=Cuicuilco+38,+Letr%C3%A1n+Valle,+Benito+Ju%C3%A1rez,+03650+Ciudad+de+M%C3%A9xico,+CDMX&amp;hl=es&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
         </div>

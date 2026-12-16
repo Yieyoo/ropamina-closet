@@ -560,7 +560,9 @@ html { hyphens: none; -webkit-hyphens: none; }
 .branch h3 { font-size: 18px; margin-bottom: 4px; }
 .location__media { min-width: 0; }
 .map { background: var(--gris-mapa); border: 1.5px solid var(--negro); aspect-ratio: var(--r-horizontal); }
-.map iframe { width: 100%; height: 100%; border: 0; display: block; }
+.map iframe { width: 100%; height: 100%; border: 0; display: block; position: relative; }
+/* Aviso mientras carga Google Maps: queda detrás del mapa y desaparece en cuanto el mapa se pinta. */
+.map__cargando { position: absolute; inset: 14px 16px 70px; display: grid; place-items: center; padding: 8px; text-align: center; font-size: 13px; font-weight: 700; line-height: 1.3; color: var(--negro); opacity: .6; }
 .map { position: relative; background: #E2C200; border: 3px solid var(--negro); padding: 14px 16px 70px; border-radius: 2px; box-shadow: 4px 6px 0 rgba(0, 0, 0, .85); }
 .map iframe { border: 3px solid var(--negro); }
 .map::after { content: ""; position: absolute; z-index: 2; right: 6px; top: 52%; width: 8px; height: 38px; border-radius: 4px; background: var(--negro); pointer-events: none; }
@@ -576,6 +578,7 @@ html { hyphens: none; -webkit-hyphens: none; }
   /* PC: sin la puerta. Solo el mapa, con marco negro grueso y sombra negra desplazada. */
   .map { padding: 0; background: var(--gris-mapa); border: 4px solid var(--negro); border-radius: 0; box-shadow: 10px 10px 0 var(--negro); }
   .map iframe { border: 0; }
+  .map__cargando { inset: 0; }
   .map::before, .map::after { content: none; }
   .map__link { padding: var(--s3); }
   .map__link span { padding: 10px 14px; font-size: 15px; box-shadow: 4px 4px 0 var(--amarillo); }
@@ -662,8 +665,8 @@ html { hyphens: none; -webkit-hyphens: none; }
   /* El contador va en un bloque amarillo para que resalte. */
   .facts li:first-child { flex-direction: row; justify-content: center; flex-wrap: wrap; text-align: center; background: var(--puntos), var(--amarillo); padding: 12px; border: 0; margin-bottom: 4px; }
   /* "+ MÁS DE 30 MIL" puede partirse en dos renglones para no salirse de la columna. */
-  .contador, .facts__label { display: block; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.05; margin-bottom: 0; white-space: nowrap; }
-  .contador { white-space: normal; text-wrap: balance; max-width: 100%; }
+  /* Siempre dos renglones fijos ("+ MÁS DE 30 MIL" / "FOLLOWERS"): el cuadro no cambia de alto mientras cuenta. */
+  .contador, .facts__label { display: block; font-family: var(--display); font-weight: 400; font-size: min(20px, 5.2vw); line-height: 1.1; margin-bottom: 0; white-space: nowrap; }
   .facts li:first-child { padding: 12px 8px; gap: 2px; }
   .facts { font-size: 13px; }
   .intro { padding-top: var(--s4); }
@@ -770,7 +773,9 @@ html { hyphens: none; -webkit-hyphens: none; }
   .booking__pasos-cel span { position: relative; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--negro); color: var(--amarillo); font-family: var(--display); font-size: 20px; line-height: 1; }
   .booking__pasos-cel li:not(:last-child)::after { content: ""; position: absolute; top: 17px; left: calc(50% + 22px); width: calc(100% + 4px - 44px); height: 2px; background: var(--negro); }
   .field { margin-bottom: 8px; }
-  .field legend, .field label { margin-bottom: 4px; font-size: 12.5px; }
+  /* Círculo del número a la izquierda; si el texto ocupa dos renglones, el segundo queda alineado con el primero. */
+  .field legend, .field label { position: relative; margin-bottom: 4px; padding: 4px 0 4px 30px; font-size: 12.5px; line-height: 1.3; }
+  .field legend .booking__step-number, .field label .booking__step-number { position: absolute; left: 0; top: 0; margin: 0; }
   .chips { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .chips .opt { text-align: left; padding: 2px 8px; font-size: 12.5px; line-height: 1.2; min-height: 26px; border-width: 1px; }
   .cal__head { margin-bottom: 4px; }
@@ -849,6 +854,7 @@ html { hyphens: none; -webkit-hyphens: none; }
      panel inferior con el botón, manija a la derecha y bisagras a la izquierda. */
   .map { position: relative; background: #E2C200; border: 2.5px solid var(--negro); padding: 12px 12px 64px; border-radius: 3px; box-shadow: 4px 6px 0 rgba(0, 0, 0, .85); }
   .map iframe { border: 2.5px solid var(--negro); }
+  .map__cargando { inset: 12px 12px 64px; font-size: 12px; }
   /* Manija */
   .map::after { content: ""; position: absolute; z-index: 2; right: 5px; top: 52%; width: 7px; height: 34px; border-radius: 4px; background: var(--negro); pointer-events: none; }
   /* Bisagras */
