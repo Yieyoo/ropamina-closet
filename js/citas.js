@@ -28,12 +28,11 @@
   var limite = hoy + D.citas.diasHaciaAdelante * DAY;
   var state = { motivo: 0, mOff: 0, dia: null, hora: null };
 
-  var clave = function (t) { return new Date(t).toISOString().slice(0, 10); };
-  var cerrado = function (t) { return D.citas.diasCerrados.indexOf(clave(t)) !== -1 || H.turnosDe(new Date(t).getUTCDay()).length === 0; };
+  var cerrado = function (t) { return H.turnosDeFecha(t).length === 0; };
   function horarios(t) {
     if (cerrado(t)) return [];
     var out = [], paso = D.citas.intervaloMinutos;
-    H.turnosDe(new Date(t).getUTCDay()).forEach(function (r) {
+    H.turnosDeFecha(t).forEach(function (r) {
       for (var m = r[0]; m + paso <= r[1]; m += paso) {
         if (t !== hoy || m >= ahora.minutos + D.citas.anticipacionMinutos) out.push(m);
       }
@@ -89,6 +88,13 @@
     var enfocable = el.dias.querySelector('.day[aria-pressed="true"]') || el.dias.querySelector('.day:not(:disabled):not(.day--blank)');
     if (enfocable) enfocable.tabIndex = 0;
     if (focoClave) { var f = el.dias.querySelector('[data-t="' + focoClave + '"]'); if (f) { f.tabIndex = 0; f.focus(); } }
+    // Marca las semanas que ya pasaron completas: en celular se ocultan para que el calendario ocupe menos.
+    var celdas = el.dias.children;
+    for (var w = 0; w + 7 <= celdas.length; w += 7) {
+      var pasada = true;
+      for (var c = w; c < w + 7; c++) { if (celdas[c].dataset.t && Number(celdas[c].dataset.t) >= hoy) { pasada = false; break; } }
+      if (pasada) for (c = w; c < w + 7; c++) celdas[c].classList.add('day--semana-pasada');
+    }
   }
   function elegirDia(e) {
     state.dia = Number(e.currentTarget.dataset.t); state.hora = null;
@@ -120,15 +126,61 @@
     if (state.dia === null) {
       var p = document.createElement('p'); p.className = 'hint';
       p.textContent = 'Elige un día primero.';
-      el.horas.append(p); return;
+      el.horas.append(p);
+      if (popup) popup.actualiza();
+      return;
     }
     horarios(state.dia).forEach(function (m) {
       var texto = H.aTexto(m);
       var b = boton(texto, 'opt', state.hora === texto);
       b.setAttribute('aria-label', 'A las ' + texto);
-      b.addEventListener('click', function () { state.hora = texto; renderHoras(); renderResumen(); limpiarError(); el.horas.querySelector('[aria-pressed="true"]').focus(); });
+      b.addEventListener('click', function () {
+        state.hora = texto; renderHoras(); renderResumen(); limpiarError();
+        if (popup) popup.cerrar(); else el.horas.querySelector('[aria-pressed="true"]').focus();
+      });
       el.horas.append(b);
     });
+    if (popup) popup.actualiza();
+  }
+
+  /* ---------- Celular: las horas salen en un popup ----------
+   * En lugar de la lista de horas hay un botón; al tocarlo se abre una ventana desde abajo con las horas.
+   * Al elegir una se cierra sola. En PC no se crea nada. */
+  var popup = null;
+  if (window.matchMedia('(max-width: 639px)').matches && typeof HTMLDialogElement === 'function') {
+    popup = (function () {
+      var campo = el.horas.closest('.field--hora');
+      var abre = document.createElement('button');
+      abre.type = 'button'; abre.className = 'hora-boton';
+      abre.setAttribute('aria-haspopup', 'dialog');
+      var dlg = document.createElement('dialog');
+      dlg.className = 'hora-popup';
+      dlg.setAttribute('aria-labelledby', 'hora-popup-titulo');
+      var cab = document.createElement('div'); cab.className = 'hora-popup__cab';
+      var tit = document.createElement('p'); tit.className = 'hora-popup__titulo'; tit.id = 'hora-popup-titulo'; tit.textContent = 'Elige la hora';
+      var sub = document.createElement('p'); sub.className = 'hora-popup__fecha';
+      var x = document.createElement('button'); x.type = 'button'; x.className = 'hora-popup__cerrar'; x.setAttribute('aria-label', 'Cerrar'); x.textContent = '×';
+      var txt = document.createElement('div'); txt.append(tit, sub);
+      cab.append(txt, x);
+      el.horas.before(abre);
+      dlg.append(cab, el.horas);
+      campo.append(dlg);
+      abre.addEventListener('click', function () { if (state.dia !== null) dlg.showModal(); });
+      x.addEventListener('click', function () { dlg.close(); });
+      // Tocar fuera de la ventana (en el fondo oscuro) también la cierra.
+      dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+      return {
+        boton: abre,
+        abrir: function () { if (state.dia !== null) dlg.showModal(); },
+        cerrar: function () { dlg.close(); abre.focus(); },
+        actualiza: function () {
+          abre.disabled = state.dia === null;
+          abre.classList.toggle('is-elegida', !!state.hora);
+          abre.textContent = state.dia === null ? 'Elige un día primero' : state.hora ? 'A las ' + state.hora + ' · cambiar' : 'Ver horarios';
+          sub.textContent = state.dia === null ? '' : fechaLarga(state.dia);
+        }
+      };
+    })();
   }
 
   /* ---------- Resumen y envío ---------- */
@@ -151,6 +203,7 @@
       el.error.textContent = 'Para enviar tu solicitud falta ' + faltan.join(', ').replace(/, ([^,]*)$/, ' y $1') + '.';
       el.error.hidden = false;
       if (!nombre) el.nombre.setAttribute('aria-invalid', 'true');
+      if (state.dia !== null && !state.hora && popup) { popup.abrir(); return; }
       var foco = state.dia === null ? el.dias.querySelector('.day[tabindex="0"]') : !state.hora ? el.horas.querySelector('button') : el.nombre;
       if (foco) foco.focus();
       return;

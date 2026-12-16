@@ -22,6 +22,9 @@ robots.txt
 
 - **Horario:** `js/datos.js` → `horario`. La tabla de horario, el estado "Abierto ahora" y los horarios del calendario se actualizan solos. Actualiza también `openingHoursSpecification` en el JSON-LD de `index.html`.
 - **Días que no abren** (vacaciones, inventario): `js/datos.js` → `citas.diasCerrados`, con fechas `'AAAA-MM-DD'`.
+- **Domingo del mes u otro día con horario especial:** `js/datos.js` → `citas.diasEspeciales`, por ejemplo `'2027-01-17': [['11:00', '15:00']]`. Ese día se abre en el calendario solo con esos horarios.
+- **Texto del domingo en la tabla de horario:** `js/datos.js` → `notasHorario`.
+- **Opciones de "¿Vienes de compras o a intercambio?":** `js/datos.js` → `citas.motivos`.
 - **WhatsApp:** `js/datos.js` → `whatsapp`, y los enlaces `wa.me` de `index.html`.
 - **Cada cuánto hay citas:** `js/datos.js` → `citas.intervaloMinutos`.
 
@@ -47,7 +50,7 @@ Abre `index.html` en el navegador o usa Live Server en VS Code. El mapa de Googl
 - Sin librerías externas, sin cookies y sin formularios que manden datos a un servidor.
 - Fuentes y fotos optimizadas; la foto principal se precarga.
 
-## QA (6 dic 2026)
+## QA (16 dic 2026, después de actualizar textos y horario)
 
 - Lighthouse móvil: rendimiento 100, accesibilidad 100, buenas prácticas 100, SEO 100.
 - axe (WCAG 2.2 AA): 0 problemas.

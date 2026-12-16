@@ -9,15 +9,19 @@ window.ROPAMINA = {
   zonaHoraria: 'America/Mexico_City',
 
   // Turnos por día de la semana (0 = domingo … 6 = sábado), en formato 24 h.
-  // POR CONFIRMAR: es el horario fijado en su Instagram. Google Maps muestra otro.
+  // Horario confirmado por Ropamina (dic 2026).
   horario: {
     0: [],
-    1: [['10:00', '14:00'], ['16:00', '18:00']],
-    2: [['10:00', '14:00'], ['16:00', '18:00']],
-    3: [['10:00', '14:00'], ['16:00', '18:00']],
-    4: [['10:00', '14:00'], ['16:00', '18:00']],
-    5: [['10:00', '14:00'], ['16:00', '18:00']],
-    6: [['10:00', '14:00']]
+    1: [['11:00', '14:00'], ['16:00', '18:00']],
+    2: [['11:00', '14:00'], ['16:00', '18:00']],
+    3: [['11:00', '14:00'], ['16:00', '18:00']],
+    4: [['11:00', '14:00'], ['16:00', '18:00']],
+    5: [['11:00', '14:00'], ['16:00', '18:00']],
+    6: [['10:00', '16:00']]
+  },
+  // Texto que aparece en la tabla de horario en lugar de "Cerrado".
+  notasHorario: {
+    0: 'Abrimos uno al mes con horario especial'
   },
 
   citas: {
@@ -27,6 +31,9 @@ window.ROPAMINA = {
     // Días que el showroom no abre aunque sea día hábil (vacaciones, inventario).
     // Formato 'AAAA-MM-DD', por ejemplo '2026-12-25'. Vacío hasta que Ropamina los confirme.
     diasCerrados: [],
-    motivos: ['Intercambio', 'Solo vengo a comprar', 'Consultar mis puntos']
+    // Días que abren con horario distinto al normal (por ejemplo, el domingo del mes).
+    // Formato: '2027-01-17': [['11:00', '15:00']]. Vacío hasta que Ropamina avise.
+    diasEspeciales: {},
+    motivos: ['De compras', 'A intercambio']
   }
 };

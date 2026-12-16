@@ -42,6 +42,7 @@
     if (mazo && window.matchMedia('(max-width: 639px)').matches) {
       var cartas = Array.prototype.slice.call(mazo.querySelectorAll('.photo'));
       var orden = cartas.map(function (_, i) { return i; });
+      // La vista completa del showroom va hasta el final en el HTML, así que en la baraja sale al último.
       var acomoda = function () { orden.forEach(function (idx, pos) { cartas[idx].dataset.pos = pos; }); };
       acomoda();
       mazo.setAttribute('role', 'button');
@@ -99,14 +100,20 @@
     var fecha = Date.UTC(g('year'), g('month') - 1, g('day'));
     return { fecha: fecha, dia: new Date(fecha).getUTCDay(), minutos: g('hour') * 60 + g('minute') };
   }
-  function turnosDe(dia) { return (D.horario[dia] || []).map(function (t) { return [aMinutos(t[0]), aMinutos(t[1])]; }); }
-  window.ROPAMINA_HORARIO = { aMinutos: aMinutos, aTexto: aTexto, ahoraEnTienda: ahoraEnTienda, turnosDe: turnosDe };
+  var aRangos = function (lista) { return (lista || []).map(function (t) { return [aMinutos(t[0]), aMinutos(t[1])]; }); };
+  function turnosDe(dia) { return aRangos(D.horario[dia]); }
+  // Turnos de una fecha concreta (ms UTC a medianoche): días cerrados y días especiales mandan sobre el horario semanal.
+  function turnosDeFecha(t) {
+    var clave = new Date(t).toISOString().slice(0, 10), especiales = D.citas.diasEspeciales || {};
+    if (D.citas.diasCerrados.indexOf(clave) !== -1) return [];
+    if (especiales[clave]) return aRangos(especiales[clave]);
+    return turnosDe(new Date(t).getUTCDay());
+  }
+  window.ROPAMINA_HORARIO = { aMinutos: aMinutos, aTexto: aTexto, ahoraEnTienda: ahoraEnTienda, turnosDe: turnosDe, turnosDeFecha: turnosDeFecha };
 
   /* ---------- Abierto ahora ---------- */
   var ahora = ahoraEnTienda();
-  var hoyKey = new Date(ahora.fecha).toISOString().slice(0, 10);
-  var cerradoHoy = D.citas.diasCerrados.indexOf(hoyKey) !== -1;
-  var turnos = cerradoHoy ? [] : turnosDe(ahora.dia);
+  var turnos = turnosDeFecha(ahora.fecha);
   var actual = turnos.find(function (t) { return ahora.minutos >= t[0] && ahora.minutos < t[1]; });
   var siguiente = turnos.find(function (t) { return ahora.minutos < t[0]; });
   // "Abierto" + "Cierra a las…", o "Cerrado" (en rojo) + "Abre a las…" si todavía abre más tarde hoy.
@@ -131,7 +138,7 @@
   /* ---------- Tabla de horario desde datos.js ---------- */
   var NOMBRES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
   var orden = [1, 2, 3, 4, 5, 6, 0];
-  var fmt = function (d) { var t = D.horario[d] || []; return t.length ? t.map(function (x) { return x[0] + '–' + x[1]; }).join(' y ') : 'Cerrado'; };
+  var fmt = function (d) { var t = D.horario[d] || []; return t.length ? t.map(function (x) { return x[0] + '–' + x[1]; }).join(' y ') : (D.notasHorario && D.notasHorario[d]) || 'Cerrado'; };
   var grupos = [];
   orden.forEach(function (d) {
     var last = grupos[grupos.length - 1];
@@ -146,9 +153,10 @@
       th.textContent = g.desde === g.hasta ? NOMBRES[g.desde] : NOMBRES[g.desde] + ' a ' + NOMBRES[g.hasta].toLowerCase();
       // Cada horario va en su propio bloque para que no se parta a la mitad (p. ej. "16:00–" / "18:00").
       var td = document.createElement('td');
-      g.texto.split(' y ').forEach(function (r, i) {
+      var esNota = !/\d–\d/.test(g.texto);
+      (esNota ? [g.texto] : g.texto.split(' y ')).forEach(function (r, i) {
         if (i) td.append(' y ');
-        var sp = document.createElement('span'); sp.className = 'hours__rango'; sp.textContent = r; td.append(sp);
+        var sp = document.createElement('span'); sp.className = esNota ? 'hours__nota' : 'hours__rango'; sp.textContent = r; td.append(sp);
       });
       tr.append(th, td); tbody.append(tr);
     });

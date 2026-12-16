@@ -26,10 +26,10 @@
   <link rel="preload" href="fonts/gloock-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/zalando-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" imagesrcset="img/fotos/maniqui-abrigo-amarillo-640.webp 640w, img/fotos/maniqui-abrigo-amarillo-1080.webp 1080w" imagesizes="(min-width: 980px) 50vw, 100vw">
-  <link rel="stylesheet" href="css/styles.css?v=9">
-  <script defer src="js/datos.js"></script>
-  <script defer src="js/main.js?v=3"></script>
-  <script defer src="js/citas.js"></script>
+  <link rel="stylesheet" href="css/styles.css?v=61">
+  <script defer src="js/datos.js?v=2"></script>
+  <script defer src="js/main.js?v=6"></script>
+  <script defer src="js/citas.js?v=4"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -48,9 +48,9 @@
     },
     "geo": { "@type": "GeoCoordinates", "latitude": 19.376782, "longitude": -99.1500618 },
     "openingHoursSpecification": [
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "10:00", "closes": "14:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "11:00", "closes": "14:00" },
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "16:00", "closes": "18:00" },
-      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00" }
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "16:00" }
     ],
     "sameAs": [
       "https://www.instagram.com/ropamina_closet/",
@@ -86,8 +86,15 @@
     <!-- 1. Hero -->
     <section class="hero" id="inicio">
       <div class="hero__panel">
-        <h1 class="hero__title display">HOLA.<span class="sr-only"> Ropamina, showroom de moda preloved en Letrán Valle, Ciudad de México.</span></h1>
-        <p class="hero__lead">Somos un showroom de ropa preloved para mujer en Letrán Valle. Trae lo que ya no usas y llévate lo que sí.</p>
+        <!-- Saludo grande arriba del título (decorativo: el h1 es el título de abajo). -->
+        <p class="hero__hola display" aria-hidden="true">HOLA.</p>
+        <h1 class="hero__title display">Vive la experiencia Ropamina en nuestro showroom</h1>
+        <div class="hero__lead">
+          <p>Descubre piezas preloved seleccionadas a detalle, dale una segunda vida a la moda y arma looks únicos sin comprometer el planeta.</p>
+          <p>Prendas en excelente estado, desde básicos atemporales hasta piezas con carácter listas para integrarse a tu clóset.</p>
+          <p>Reduce el desperdicio textil: trae lo que ya no usas (en excelente estado) y llévate prendas increíbles que sí vas a usar.</p>
+        </div>
+        <p class="destacado hero__chip">¡Puedes hacer intercambio o solo venir de compras!</p>
         <div class="actions hero__actions">
           <a class="btn btn--dark btn--lg" href="#cita">Agenda tu cita</a>
           <a class="link" href="#como-funciona">Cómo funciona el intercambio</a>
@@ -112,16 +119,16 @@
         </figure>
         <div class="intro__body">
           <div class="intro__text">
-            <p class="intro__titulo">Una comunidad de <mark class="resaltado">piezas únicas</mark></p>
-            <p class="intro__corto">Dos años dándole segunda vida a la ropa.</p>
+            <p class="intro__titulo">Una comunidad con <mark class="resaltado">historia y estilo</mark></p>
+            <p class="intro__corto">Somos una comunidad que ama la moda, formada por mujeres que disfrutan reciclar piezas únicas y darles una nueva historia. Amamos esa sensación de sumergirse en un clóset gigante, explorar y descubrir verdaderas joyas entre miles de posibilidades, combinaciones, hallazgos especiales y prendas que hablan de su propio estilo.</p>
             <!-- PENDIENTE: historia de la fundadora y su foto. -->
           </div>
           <ul class="facts">
-            <li><span class="contador" data-contar="30000" aria-hidden="true">+ de 30 mil</span><span class="sr-only">Más de 30 mil</span> personas nos siguen en Instagram</li>
-            <li>Sucursales en CDMX y Puebla</li>
-            <li>Ropa, zapatos, bolsas y accesorios de mujer</li>
-            <li>Todas las tallas y temporadas</li>
-            <li><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Ropamina+closet,+Cuicuilco+38,+Letr%C3%A1n+Valle,+Ciudad+de+M%C3%A9xico" target="_blank" rel="noopener">Lee nuestras opiniones en Google</a></li>
+            <li><span class="contador" data-contar="30000" aria-hidden="true">+ MÁS DE 30 MIL</span><span class="sr-only">Más de 30 mil</span><span class="facts__label">FOLLOWERS</span></li>
+            <li>CDMX Y PUEBLA</li>
+            <li>TODAS LAS TALLAS, ESTILOS Y TEMPORADAS</li>
+            <li>ROPA, ZAPATOS, BOLSAS Y ACCESORIOS</li>
+            <li><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Ropamina+closet,+Cuicuilco+38,+Letr%C3%A1n+Valle,+Benito+Ju%C3%A1rez,+03650+Ciudad+de+M%C3%A9xico" target="_blank" rel="noopener">Lee nuestras opiniones en Google</a></li>
           </ul>
         </div>
       </div>
@@ -146,17 +153,16 @@
     <section class="section how" id="como-funciona" aria-labelledby="como-titulo">
       <div class="container grid">
         <header class="section-head how__head">
-          <h2 class="h2 display" id="como-titulo">Cómo funciona el intercambio</h2>
+          <h2 class="h2 display" id="como-titulo">¿Cómo funciona?</h2>
           <p class="lead">Cambia lo que ya no usas por algo que te encante. Son cuatro pasos y todo pasa en el showroom.</p>
         </header>
         <div class="how__main">
           <ol class="steps">
             <li class="step"><span class="step__n display" aria-hidden="true">1</span><div><h3>Haz limpieza de tu clóset</h3><p>Hasta 20 prendas por visita, en perfecto estado: ropa, zapatos, bolsas y accesorios de mujer.</p></div></li>
             <li class="step"><span class="step__n display" aria-hidden="true">2</span><div><h3>Agenda tu cita</h3><p>Elige día y hora en esta página y confírmala por WhatsApp.</p></div></li>
-            <li class="step"><span class="step__n display" aria-hidden="true">3</span><div><h3>Recibe tus puntos</h3><p>Revisamos tus prendas contigo y te damos puntos por el total.</p></div></li>
-            <li class="step"><span class="step__n display" aria-hidden="true">4</span><div><h3>Intercambia o compra</h3><p>Usa tus puntos en cualquier prenda del showroom. La cuota de intercambio es de $330.</p></div></li>
+            <li class="step"><span class="step__n display" aria-hidden="true">3</span><div><h3>El día de tu cita recibe tus puntos</h3><p>Revisamos tus prendas contigo y te damos puntos por el total.</p></div></li>
+            <li class="step"><span class="step__n display" aria-hidden="true">4</span><div><h3>Intercambia o compra</h3><p>Usa tus puntos en cualquier prenda del showroom. La cuota de intercambio es de $350.</p></div></li>
           </ol>
-          <p class="fineprint">*No compramos ropa. No recibimos ropa de hombre ni de niños. Los puntos de enero a septiembre vencen en diciembre; los de octubre a diciembre, en marzo.</p>
         </div>
         <div class="how__side">
           <article class="offer">
@@ -174,8 +180,11 @@
           <article class="offer">
             <div class="offer__body">
               <h3 class="display">Lives de los miércoles</h3>
-              <p>A las 7 pm en Instagram. Toma captura de lo que te guste y mándala por DM o WhatsApp. Todo con 15&nbsp;% de descuento.</p>
-              <a class="link" href="https://www.instagram.com/ropamina_closet/" target="_blank" rel="noopener">Seguir a @ropamina_closet</a>
+              <p>Cada dos semanas, los miércoles a las 7 pm en Instagram. Toma captura de lo que te guste y mándala por DM o WhatsApp. Todo con 15&nbsp;% de descuento.</p>
+              <a class="link offer__instagram" href="https://www.instagram.com/ropamina_closet/" target="_blank" rel="noopener">
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>
+                <span>Seguir a @ropamina_closet</span>
+              </a>
             </div>
           </article>
         </div>
@@ -187,8 +196,14 @@
       <div class="container grid">
         <header class="section-head gallery__head">
           <h2 class="h2 display" id="showroom-titulo">El showroom</h2>
-          <p class="lead">Percheros ordenados por talla, looks armados en la escalera y una pared llena de accesorios. Así se ve antes de que llegues.</p>
+          <div class="lead gallery__lead">
+            <p>Racks ordenados por tallas, maniquíes con looks increíbles y accesorios nuevos para complementar tus looks. Todo ordenado, limpio y perfectamente seleccionado.</p>
+            <p>Contamos con probadores y una selección especial de ropa solo de venta en un rack, con <strong>20&nbsp;% de descuento</strong>.</p>
+          </div>
         </header>
+        <figure class="gallery__feature photo">
+          <img src="img/fotos/sala-panoramica-1080.webp" srcset="img/fotos/sala-panoramica-640.webp 640w, img/fotos/sala-panoramica-1080.webp 1080w" sizes="(min-width: 980px) 48vw, 100vw" width="1080" height="810" loading="lazy" alt="Vista amplia de todo el showroom, con racks de ropa, mesa de accesorios y muro amarillo">
+        </figure>
         <div class="moodboard">
           <figure class="photo"><img src="img/fotos/percheros-tallas-1080.webp" srcset="img/fotos/percheros-tallas-640.webp 640w, img/fotos/percheros-tallas-1080.webp 1080w" sizes="(min-width: 980px) 40vw, (min-width: 640px) 66vw, 80vw" width="1080" height="1440" loading="lazy" alt="Sala del showroom con percheros llenos de ropa"><figcaption>Percheros por talla</figcaption></figure>
           <figure class="photo"><img src="img/fotos/maniqui-vestido-rosa-1080.webp" srcset="img/fotos/maniqui-vestido-rosa-640.webp 640w, img/fotos/maniqui-vestido-rosa-1080.webp 1080w" sizes="(min-width: 980px) 20vw, (min-width: 640px) 33vw, 80vw" width="1080" height="1440" loading="lazy" alt="Maniquí azul con vestido rosa de tul en la escalera, junto a plantas"><figcaption>Looks armados</figcaption></figure>
@@ -198,10 +213,9 @@
           <figure class="photo"><img src="img/fotos/aros-borla-1080.webp" srcset="img/fotos/aros-borla-640.webp 640w, img/fotos/aros-borla-1080.webp 1080w" sizes="(min-width: 980px) 20vw, (min-width: 640px) 33vw, 80vw" width="1080" height="1440" loading="lazy" alt="Aros plateados y aretes de borla rosa en un exhibidor de madera"><figcaption>Aros y borlas</figcaption></figure>
           <figure class="photo"><img src="img/fotos/zapatos-rojos-1080.webp" srcset="img/fotos/zapatos-rojos-640.webp 640w, img/fotos/zapatos-rojos-1080.webp 1080w" sizes="(min-width: 980px) 20vw, (min-width: 640px) 33vw, 80vw" width="1080" height="1440" loading="lazy" alt="Zapatos rojos de charol con plataforma sobre una mesa"><figcaption>Zapatos</figcaption></figure>
           <figure class="photo"><img src="img/fotos/bolsa-geometrica-1080.webp" srcset="img/fotos/bolsa-geometrica-640.webp 640w, img/fotos/bolsa-geometrica-1080.webp 1080w" sizes="(min-width: 980px) 20vw, (min-width: 640px) 33vw, 80vw" width="1080" height="1440" loading="lazy" alt="Bolsa cruzada con estampado geométrico blanco y negro"><figcaption>Bolsas</figcaption></figure>
-          <figure class="photo"><img src="img/fotos/muro-moda-con-sentido-1080.webp" srcset="img/fotos/muro-moda-con-sentido-640.webp 640w, img/fotos/muro-moda-con-sentido-1080.webp 1080w" sizes="(min-width: 980px) 20vw, (min-width: 640px) 33vw, 80vw" width="1080" height="1440" loading="lazy" alt="Mesa con zapatos, bolsas y accesorios frente al muro amarillo de Moda con sentido"><figcaption>Moda con sentido</figcaption></figure>
-          <figure class="photo"><img src="img/fotos/mesa-maniqui-1080.webp" srcset="img/fotos/mesa-maniqui-640.webp 640w, img/fotos/mesa-maniqui-1080.webp 1080w" sizes="(min-width: 980px) 20vw, (min-width: 640px) 33vw, 80vw" width="1080" height="1440" loading="lazy" alt="Mesa redonda con flores amarillas y un maniquí junto a la escalera"><figcaption>Mesa para platicar</figcaption></figure>
-          <figure class="photo"><img src="img/fotos/escalera-espejo-1080.webp" srcset="img/fotos/escalera-espejo-640.webp 640w, img/fotos/escalera-espejo-1080.webp 1080w" sizes="(min-width: 980px) 20vw, (min-width: 640px) 33vw, 80vw" width="1080" height="1440" loading="lazy" alt="Escalera rosa con plantas, espejo y perchero de vestidos"><figcaption>La escalera rosa</figcaption></figure>
-          <figure class="photo"><img src="img/fotos/sala-panoramica-1080.webp" srcset="img/fotos/sala-panoramica-640.webp 640w, img/fotos/sala-panoramica-1080.webp 1080w" sizes="(min-width: 980px) 40vw, (min-width: 640px) 66vw, 80vw" width="1080" height="810" loading="lazy" alt="Vista amplia del showroom con la mesa de accesorios y el muro amarillo"><figcaption>Todo el showroom</figcaption></figure>
+          <figure class="photo"><img src="img/fotos/escalera-espejo-1080.webp" srcset="img/fotos/escalera-espejo-640.webp 640w, img/fotos/escalera-espejo-1080.webp 1080w" sizes="(min-width: 980px) 20vw, (min-width: 640px) 33vw, 80vw" width="1080" height="1440" loading="lazy" alt="Espejo de cuerpo completo para modelar looks junto a la escalera rosa y plantas"><figcaption>Espejo para modelar</figcaption></figure>
+          <!-- Solo en celular: la vista completa del showroom como primera foto de la baraja (en PC se ve arriba, en grande). Va al final para no mover el acomodo de PC. -->
+          <figure class="photo moodboard__sala"><img src="img/fotos/sala-panoramica-640.webp" srcset="img/fotos/sala-panoramica-640.webp 640w, img/fotos/sala-panoramica-1080.webp 1080w" sizes="80vw" width="1080" height="810" loading="lazy" alt="Vista amplia de todo el showroom, con racks de ropa, mesa de accesorios y muro amarillo"><figcaption>Todo el showroom</figcaption></figure>
         </div>
       </div>
     </section>
@@ -210,16 +224,16 @@
     <section class="section section--amarillo booking" id="cita" aria-labelledby="cita-titulo">
       <div class="container grid">
         <div class="booking__info">
-          <h2 class="h2 display" id="cita-titulo">Agenda tu visita.</h2>
-          <p class="lead booking__lead">Elige a qué vienes, el día y la hora. Te mandamos a WhatsApp con el mensaje listo; tu cita queda apartada cuando te contestamos.</p>
+          <h2 class="h2 display" id="cita-titulo">AGENDA TU VISITA</h2>
+          <p class="lead booking__lead">Cuando envíes tu solicitud, nosotras te respondemos por WhatsApp para confirmar y agendar tu visita.</p>
           <div class="booking__datos">
             <p class="status status--pill"><span class="status__dot" aria-hidden="true"></span><span data-abierto>Horario de lunes a sábado</span></p>
             <table class="hours">
               <caption>Horario del showroom</caption>
               <tbody data-horario>
-                <tr><th scope="row">Lunes a viernes</th><td>10:00–14:00 y 16:00–18:00</td></tr>
-                <tr><th scope="row">Sábado</th><td>10:00–14:00</td></tr>
-                <tr><th scope="row">Domingo</th><td>Cerrado</td></tr>
+                <tr><th scope="row">Lunes a viernes</th><td>11:00–14:00 y 16:00–18:00</td></tr>
+                <tr><th scope="row">Sábado</th><td>10:00–16:00</td></tr>
+                <tr><th scope="row">Domingo</th><td>Abrimos uno al mes con horario especial</td></tr>
               </tbody>
             </table>
             <div class="booking__alt">
@@ -230,16 +244,30 @@
           </div>
         </div>
 
+        <!-- Solo en celular: los pasos van arriba del recuadro, a todo el ancho (en PC van dentro del formulario). -->
+        <ol class="booking__pasos-cel" aria-label="Pasos para agendar tu visita">
+          <li><span aria-hidden="true">1</span>Elige compras o intercambio</li>
+          <li><span aria-hidden="true">2</span>Selecciona día y hora</li>
+          <li><span aria-hidden="true">3</span>Escribe tu nombre</li>
+          <li><span aria-hidden="true">4</span>Envía por WhatsApp</li>
+        </ol>
+
         <form class="booking-form" id="form-cita" novalidate aria-labelledby="form-cita-titulo">
           <h3 class="sr-only" id="form-cita-titulo">Solicitud de cita</h3>
+          <ol class="booking__steps" aria-label="Pasos para agendar tu visita">
+            <li><span aria-hidden="true">01</span>Elige compras o intercambio.</li>
+            <li><span aria-hidden="true">02</span>Selecciona día y hora.</li>
+            <li><span aria-hidden="true">03</span>Escribe tu nombre.</li>
+            <li><span aria-hidden="true">04</span>Envíanos tu solicitud por WhatsApp.</li>
+          </ol>
           <fieldset class="field field--motivo">
-            <legend>¿A qué vienes?</legend>
+            <legend><span class="booking__step-number" aria-hidden="true">01</span>¿Vienes de compras o a intercambio?</legend>
             <div class="chips" data-motivos></div>
           </fieldset>
 
-          <div class="booking-form__col">
+          <div class="booking-form__col booking-form__col--calendar">
           <fieldset class="field field--dia">
-            <legend>Elige el día</legend>
+            <legend><span class="booking__step-number" aria-hidden="true">02</span>Elige el día</legend>
             <div class="cal">
               <div class="cal__head">
                 <button class="cal__nav" type="button" data-mes="-1" aria-label="Mes anterior"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -253,15 +281,15 @@
           </fieldset>
 
           </div>
-          <div class="booking-form__col">
+          <div class="booking-form__col booking-form__col--details">
           <fieldset class="field field--hora">
-            <legend>Elige la hora</legend>
+            <legend><span class="booking__step-number" aria-hidden="true">02</span>Elige la hora</legend>
             <div class="slots" data-horas aria-live="polite"><p class="hint">Elige un día primero.</p></div>
           </fieldset>
 
           <div class="field field--nombre">
-            <label for="nombre">Tu nombre</label>
-            <input id="nombre" name="nombre" type="text" autocomplete="given-name" maxlength="60" placeholder="¿Cómo te llamas?" aria-describedby="error-cita">
+            <label for="nombre"><span class="booking__step-number" aria-hidden="true">03</span>¿Cómo te llamas?</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="given-name" maxlength="60" placeholder="Tu nombre" aria-describedby="error-cita">
           </div>
 
           <div class="summary" aria-live="polite">
@@ -270,7 +298,8 @@
           </div>
           <p class="form-error" id="error-cita" role="alert" hidden></p>
           <button class="btn btn--wa" type="submit">
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.6 7.3L3 21l2.2-5.2A8.4 8.4 0 1 1 21 11.5z"/></svg>
+            <span class="booking__step-number" aria-hidden="true">04</span>
+            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.7 7.4L3 20l1.2-4.6A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8 6.7h1.5l1.1 3-1.1 1c.6 1.4 1.7 2.5 3.1 3.1l1-1.1 3 1.1v1.5c0 .7-.6 1.3-1.3 1.3a9.6 9.6 0 0 1-9.6-9.6c0-.7.6-1.3 1.3-1.3Z"/></svg>
             Enviar solicitud a WhatsApp
           </button>
           </div>
@@ -282,16 +311,16 @@
     <!-- 7. Preguntas -->
     <section class="section section--negro faq" id="preguntas" aria-labelledby="preguntas-titulo">
       <div class="container grid">
-      <h2 class="h2 display faq__title" id="preguntas-titulo">Lo que más nos preguntan</h2>
+      <h2 class="h2 display faq__title" id="preguntas-titulo">Lo que más nos preguntan<span class="faq__question" aria-hidden="true">?</span></h2>
       <figure class="faq__foto"><img src="img/fotos/mesa-flores-1080.webp" srcset="img/fotos/mesa-flores-640.webp 640w, img/fotos/mesa-flores-1080.webp 1080w" sizes="(min-width: 980px) 30vw, 90vw" width="1080" height="1440" loading="lazy" alt="Mesa redonda con flores amarillas junto a la escalera del showroom"></figure>
       <div class="faq__list">
         <details open><summary>¿Necesito sacar cita?</summary><p>Sí. Agéndala en esta página o escríbenos por DM o por WhatsApp al 55&nbsp;4898&nbsp;3349.</p></details>
         <details><summary>¿Cuántas prendas puedo llevar?</summary><p>Hasta 20 prendas por visita, en perfecto estado.</p></details>
-        <details><summary>¿Cuánto cuesta el intercambio?</summary><p>La cuota de intercambio es de $330.</p></details>
-        <details><summary>¿Qué tipo de prendas reciben?</summary><p>Ropa, zapatos, bolsas y accesorios de mujer, en perfecto estado. No recibimos ropa de hombre ni de niños.</p></details>
+        <details><summary>¿Cuánto cuesta?</summary><p>La cuota de intercambio es de $350.</p></details>
+        <details><summary>¿Qué tipo de ropa reciben?</summary><p>Ropa, zapatos, bolsas y accesorios, todo en perfecto estado, limpio y sin detalles. No recibimos ropa de hombre ni de niños, ropa interior, trajes de baño, prendas con logotipos de oficina, fajas ni medias.</p></details>
         <details><summary>¿Compran ropa?</summary><p>No. Puedes cambiar tus prendas por puntos o venir a comprar.</p></details>
         <details><summary>¿Puedo ir solo a comprar?</summary><p>Claro. No necesitas llevar prendas para comprar.</p></details>
-        <details><summary>¿Mis puntos vencen?</summary><p>Sí. Los puntos de enero a septiembre vencen en diciembre; los de octubre a diciembre, en marzo del año siguiente.</p></details>
+        <details><summary>¿Mis puntos vencen?</summary><p>Si no te los terminas el día de tu visita, te los guardamos. Los puntos de enero a septiembre vencen en diciembre; los de octubre a diciembre, en marzo del año siguiente.</p></details>
         <!-- PENDIENTE: "¿Hacen envíos?" y "¿Cómo valoran las prendas?" cuando Ropamina dé la respuesta. -->
       </div>
       </div>
@@ -301,10 +330,10 @@
     <section class="section section--amarillo location" id="ubicacion" aria-labelledby="ubicacion-titulo">
       <div class="container grid">
         <div class="location__info">
-          <h2 class="h2 display" id="ubicacion-titulo">Busca la puerta amarilla.</h2>
+          <h2 class="h2 display" id="ubicacion-titulo">Busca la puerta <span class="location__amarilla">amarilla.</span></h2>
           <address>Cuicuilco 38, col. Letrán Valle<br>Benito Juárez, 03650, CDMX</address>
           <div class="actions">
-            <a class="btn btn--dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ropamina+closet,+Cuicuilco+38,+Letr%C3%A1n+Valle,+Ciudad+de+M%C3%A9xico" target="_blank" rel="noopener">Cómo llegar</a>
+            <a class="btn btn--dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=Cuicuilco+38,+Letr%C3%A1n+Valle,+Benito+Ju%C3%A1rez,+03650+Ciudad+de+M%C3%A9xico,+CDMX" target="_blank" rel="noopener">Cómo llegar</a>
             <a class="link" href="https://wa.me/525548983349" target="_blank" rel="noopener">WhatsApp 55 4898 3349</a>
           </div>
           <div class="branch">
@@ -314,8 +343,8 @@
         </div>
         <div class="location__media">
           <div class="map">
-            <a class="map__link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ropamina+closet,+Cuicuilco+38,+Letr%C3%A1n+Valle,+Ciudad+de+M%C3%A9xico" target="_blank" rel="noopener" aria-label="Abrir el mapa con la ruta a Ropamina"><span>Abrir mapa ↗</span></a>
-            <iframe title="Mapa de Ropamina en Cuicuilco 38, Letrán Valle" src="https://www.google.com/maps?q=Ropamina+closet,+Cuicuilco+38,+Letr%C3%A1n+Valle,+03650+Ciudad+de+M%C3%A9xico&amp;hl=es&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <a class="map__link" href="https://www.google.com/maps/search/?api=1&amp;query=Ropamina+closet,+Cuicuilco+38,+Letr%C3%A1n+Valle,+Benito+Ju%C3%A1rez,+03650+Ciudad+de+M%C3%A9xico" target="_blank" rel="noopener" aria-label="Ver la ubicación de Ropamina en Google Maps"><span>Abrir mapa ↗</span></a>
+            <iframe title="Mapa de Ropamina en Cuicuilco 38, Letrán Valle" src="https://www.google.com/maps?q=Cuicuilco+38,+Letr%C3%A1n+Valle,+Benito+Ju%C3%A1rez,+03650+Ciudad+de+M%C3%A9xico,+CDMX&amp;hl=es&amp;z=16&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
           </div>
         </div>
       </div>
