@@ -237,9 +237,10 @@ html { hyphens: none; -webkit-hyphens: none; }
 
 @media (min-width: 980px) {
   .intro .grid { align-items: center; }
-  .intro__media { grid-column: 1 / span 4; }
-  /* El collage es vertical (432 × 768): se muestra completo, sin recortar arriba ni abajo, centrado en su columna. */
-  .intro__video { display: flex; justify-content: flex-start; }
+  /* La columna llega hasta donde empieza el texto, para que el collage quede centrado en todo el espacio libre. */
+  .intro__media { grid-column: 1 / span 5; margin-right: calc(-1 * var(--gap)); }
+  /* El collage es vertical (432 × 768): se muestra completo, sin recortar arriba ni abajo, centrado en el espacio libre. */
+  .intro__video { display: flex; justify-content: center; }
   .intro__video img { width: auto; max-width: 100%; height: min(var(--alto), 680px); aspect-ratio: 432 / 768; }
   .intro__body { gap: var(--s3); }
   .facts li { padding: 10px 0; }
