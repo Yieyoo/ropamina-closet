@@ -237,11 +237,13 @@ html { hyphens: none; -webkit-hyphens: none; }
 
 @media (min-width: 980px) {
   .intro .grid { align-items: center; }
-  .intro__media { grid-column: 1 / span 5; }
-  .intro__video img { max-height: var(--alto); }
+  .intro__media { grid-column: 1 / span 4; }
+  /* El collage es vertical (432 × 768): se muestra completo, sin recortar arriba ni abajo, centrado en su columna. */
+  .intro__video { display: flex; justify-content: flex-start; }
+  .intro__video img { width: auto; max-width: 100%; height: min(var(--alto), 680px); aspect-ratio: 432 / 768; }
   .intro__body { gap: var(--s3); }
   .facts li { padding: 10px 0; }
-  .intro__body { grid-column: 7 / span 6; }
+  .intro__body { grid-column: 6 / span 7; }
   /* Datos en dos columnas con filas alineadas; el enlace cierra a todo el ancho. */
   .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); border-top: 0; border-bottom: var(--linea); }
   .facts li { border-top: var(--linea); border-bottom: 0; }
