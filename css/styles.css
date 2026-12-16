@@ -62,7 +62,7 @@
   --gap-bloque: var(--s5);
 
   /* Retícula */
-  --contenido: 1280px;
+  --contenido: 1440px;
   --margen: clamp(20px, 4.5vw, 48px);
   --gap: clamp(16px, 2.4vw, 32px);
   --borde-izq: max(var(--margen), calc((100vw - var(--contenido)) / 2));
