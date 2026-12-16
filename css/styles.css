@@ -881,3 +881,6 @@ html { hyphens: none; -webkit-hyphens: none; }
 /* Ventana de horas del celular: entra desde abajo. */
 @keyframes subeHora { from { transform: translateY(100%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .hora-popup[open] { animation: none; } }
+
+/* Logo de WhatsApp: es un dibujo relleno (no de línea), así que anula el trazo de los demás íconos. */
+a svg.icono-wa, .btn svg.icono-wa, .red__icono svg.icono-wa { fill: currentColor; stroke: none; }
