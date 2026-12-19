@@ -182,7 +182,13 @@ html { hyphens: none; -webkit-hyphens: none; }
 .hero__lead p { text-align: justify; hyphens: none; }
 /* La franja mide lo mismo que los textos: quedan alineados por los dos lados. */
 .hero__chip { align-self: stretch; max-width: 34rem; text-wrap: balance; text-align: center; margin-bottom: var(--s4); padding: 12px 18px; font-size: clamp(17px, 1.4vw, 20px); text-transform: uppercase; letter-spacing: .03em; }
-.hero__meta { margin-top: var(--s4); padding-top: var(--s2); border-top: var(--linea); display: flex; flex-wrap: wrap; gap: 6px var(--s3); font-size: var(--t-meta); font-weight: 500; }
+.hero__meta { margin-top: var(--s4); padding-top: var(--s2); border-top: var(--linea); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px var(--s3); font-size: var(--t-meta); font-weight: 500; }
+.hero__info { flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px var(--s3); margin: 0; }
+.hero__meta { flex-wrap: nowrap; }
+/* Íconos de WhatsApp e Instagram: círculos negros con el ícono en amarillo. */
+.hero__redes { display: flex; gap: 10px; }
+.hero__red { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--negro); color: var(--amarillo); transition: transform .2s var(--ease); }
+.hero__red:hover, .hero__red:focus-visible { transform: scale(1.08); }
 /* "HOLA." gigante arriba y el título chico abajo (en todos los tamaños). */
 .hero__hola { margin: 0; font-size: clamp(112px, calc(21vw - 80px), 224px); line-height: .8; letter-spacing: -.02em; }
 .hero__media { position: relative; aspect-ratio: var(--r-retrato); max-height: 560px; width: 100%; overflow: hidden; background: var(--puntos), var(--grano), var(--amarillo); }
@@ -203,6 +209,7 @@ html { hyphens: none; -webkit-hyphens: none; }
   .hero__title { max-width: none; align-self: stretch; margin-top: var(--s2); font-size: clamp(26px, 2.2vw, 34px); }
   .hero__lead { padding-top: var(--s3); }
   .hero__meta { margin-top: var(--s4); }
+  .hero__red { width: 38px; height: 38px; }
   .hero__media { aspect-ratio: auto; max-height: none; height: 100%; }
 }
 
@@ -275,10 +282,14 @@ html { hyphens: none; -webkit-hyphens: none; }
 .manifesto__points strong { color: var(--blanco); }
 .manifesto__points { display: grid; gap: var(--s3); align-content: start; }
 .manifesto__points p { max-width: 34em; }
+/* Texto de los puntos justificado, sin partir palabras. */
+.manifesto__points p { text-align: justify; hyphens: none; -webkit-hyphens: none; }
+/* Título en dos renglones: "Moda" arriba y "con sentido." abajo. */
+.manifesto__renglon { display: block; white-space: nowrap; }
 @media (min-width: 640px) and (max-width: 979px) {
   .manifesto__bg { height: 460px; }
   .manifesto .container { padding-top: 320px; }
-  .manifesto__points { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .manifesto__points { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
 }
 @media (min-width: 980px) {
   .manifesto__bg { inset: 0 0 0 auto; width: 60%; height: auto; }
@@ -384,9 +395,9 @@ html { hyphens: none; -webkit-hyphens: none; }
   .gallery__head { grid-column: 1 / span 5; grid-row: 1; position: relative; z-index: 2; }
   .gallery__feature { grid-column: 7 / -1; grid-row: 1; display: flex; flex-direction: column; align-self: stretch; margin: 0; overflow: hidden; border: 5px solid var(--amarillo); box-shadow: 0 10px 24px rgba(0, 0, 0, .3); }
   .gallery__feature img { flex: 1 1 0; min-height: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
-  .moodboard { grid-column: 1 / -1; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: clamp(220px, 19vw, 280px); gap: 28px 24px; padding: var(--s3) var(--s1) var(--s2); }
+  .moodboard { grid-column: 1 / -1; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: clamp(220px, 19vw, 280px); gap: 28px 24px; padding: var(--s3) var(--s1) var(--s2); }
   .moodboard .photo { margin: 0; padding: 8px 8px 42px; box-shadow: 0 8px 20px rgba(0, 0, 0, .3); transform: none; }
-  .moodboard .photo:nth-child(n) { grid-row: auto; grid-column: span 2; transform: none; }
+  .moodboard .photo:nth-child(n) { grid-row: auto; grid-column: span 1; transform: none; }
   .moodboard .photo::before { display: none; }
   .moodboard .photo:hover { transform: translateY(-3px); z-index: 5; }
   /* Sin marco: la foto llena la tarjeta y el pie va encima, como etiqueta negra con letra amarilla. */
@@ -565,6 +576,9 @@ html { hyphens: none; -webkit-hyphens: none; }
 .branch { margin-top: 8px; padding-top: 12px; border-top: var(--linea); text-align: center; }
 .branch h3 { font-size: 18px; margin-bottom: 4px; }
 .location__media { min-width: 0; }
+/* Foto real de la puerta amarilla: marco negro como el del mapa. */
+.location__foto { margin: 0; min-width: 0; }
+.location__foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 30%; border: 3px solid var(--negro); box-shadow: 6px 6px 0 var(--negro); }
 .map { background: var(--gris-mapa); border: 1.5px solid var(--negro); aspect-ratio: var(--r-horizontal); }
 .map iframe { width: 100%; height: 100%; border: 0; display: block; position: relative; }
 /* Aviso mientras carga Google Maps: queda detrás del mapa y desaparece en cuanto el mapa se pinta. */
@@ -579,7 +593,10 @@ html { hyphens: none; -webkit-hyphens: none; }
 @media (min-width: 980px) {
   .location .grid { align-items: stretch; }
   .location__info { grid-column: 1 / span 5; align-self: center; }
-  .location__media { grid-column: 7 / span 6; width: 84%; justify-self: center; }
+  /* Texto, foto de la puerta y mapa, lado a lado. */
+  .location__foto { grid-column: 6 / span 3; grid-row: 1; align-self: center; }
+  .location__foto img { aspect-ratio: auto; height: min(520px, var(--alto)); object-position: 50% 50%; border-width: 4px; box-shadow: 10px 10px 0 var(--negro); }
+  .location__media { grid-column: 9 / span 4; grid-row: 1; align-self: center; }
   .map { aspect-ratio: auto; height: min(520px, var(--alto)); }
   /* PC: sin la puerta. Solo el mapa, con marco negro grueso y sombra negra desplazada. */
   .map { padding: 0; background: var(--gris-mapa); border: 4px solid var(--negro); border-radius: 0; box-shadow: 10px 10px 0 var(--negro); }
@@ -685,7 +702,7 @@ html { hyphens: none; -webkit-hyphens: none; }
   .manifesto__bg { height: 230px; }
   .manifesto .container { padding-top: 120px; }
   .manifesto .grid { gap: var(--s3); }
-  .manifesto__title { font-size: 56px; }
+  .manifesto__title { font-size: min(56px, 15vw); }
   .manifesto__points { gap: 10px; }
   .manifesto__points p { font-size: 0; line-height: 0; max-width: none; }
   .manifesto__points strong { display: block; font-size: 20px; line-height: 1.25; padding-left: 14px; border-left: 3px solid var(--amarillo); }
@@ -842,6 +859,7 @@ html { hyphens: none; -webkit-hyphens: none; }
   .location .grid { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: var(--s2); align-items: stretch; }
   .location__media { grid-column: 1; grid-row: 1; }
   .location__info { grid-column: 2; grid-row: 1; gap: var(--s2); }
+  .location__foto { grid-column: 1 / -1; grid-row: 2; margin-top: var(--s2); }
   .location .h2 { font-size: 26px; }
   .location address { font-size: 14px; line-height: 1.45; }
   .location .actions { flex-direction: column; align-items: flex-start; gap: var(--s2); }
@@ -884,3 +902,57 @@ html { hyphens: none; -webkit-hyphens: none; }
 
 /* Logo de WhatsApp: es un dibujo relleno (no de línea), así que anula el trazo de los demás íconos. */
 a svg.icono-wa, .btn svg.icono-wa, .red__icono svg.icono-wa { fill: currentColor; stroke: none; }
+
+/* Galería: en la foto de bolsas, el encuadre baja hacia la canasta de carteras (abajo a la derecha). */
+.moodboard img[src*="bolsas-mesa"] { object-position: 75% 92%; }
+
+/* =====================================================================
+   Ubicación (rediseño con la foto real de la puerta)
+   Va al final para mandar sobre los estilos anteriores de la sección.
+   ===================================================================== */
+.location__foto { position: relative; margin: 0; }
+.location__foto--pc { display: none; }
+.location__foto img { display: block; width: 100%; aspect-ratio: 823 / 1280; object-fit: cover; object-position: 50% 0; border: 3px solid var(--negro); box-shadow: 6px 6px 0 var(--negro); }
+.location__tag { position: absolute; left: 14px; bottom: 14px; padding: 6px 10px; background: var(--negro); color: var(--amarillo); font-size: 14px; font-weight: 700; line-height: 1.2; }
+/* Mapa limpio en todos los tamaños (sin la puerta dibujada). */
+.location .map { height: auto; min-height: 0; aspect-ratio: 4 / 3; padding: 0; background: var(--gris-mapa); border: 3px solid var(--negro); border-radius: 0; box-shadow: 6px 6px 0 var(--negro); }
+.location .map iframe { border: 0; }
+.location .map::before, .location .map::after { content: none; }
+.location .map__cargando { inset: 0; font-size: 13px; }
+.location .map__link { align-items: flex-end; justify-content: flex-start; padding: var(--s2); }
+/* Sucursal Puebla en una sola línea. */
+.location .branch { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 4px 10px; margin: 0; padding-top: var(--s2); border-top: var(--linea); text-align: center; }
+.location .branch h3, .location .branch p { margin: 0; font-size: 16px; }
+
+/* Celular y tableta: título, foto, dirección y botones, mapa y Puebla, uno debajo de otro. */
+@media (max-width: 979px) {
+  .location .grid { grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+  .location__info { display: contents; text-align: center; }
+  .location__info .h2 { order: 1; justify-self: center; text-align: center; font-size: clamp(36px, 10vw, 52px); }
+  .location__info .h2::after { margin-inline: auto; }
+  .location__foto { order: 2; grid-column: 1 / -1; grid-row: auto; margin: 0; }
+  .location address { order: 3; justify-self: center; text-align: center; font-size: 16px; }
+  .location .actions { order: 4; flex-direction: row; justify-content: center; align-items: center; gap: var(--s2) var(--s3); }
+  .location__media { order: 5; grid-column: 1 / -1; grid-row: auto; width: 100%; }
+  .location .branch { order: 6; }
+}
+@media (min-width: 640px) and (max-width: 979px) {
+  .location .grid .location__foto { justify-self: center; width: min(100%, 440px); }
+  .location .map { aspect-ratio: 16 / 9; }
+}
+
+/* PC: foto de la puerta a la izquierda, de orilla a orilla y a todo el alto; a la derecha el texto y el mapa. */
+@media (min-width: 980px) {
+  .location { position: relative; overflow: hidden; }
+  .location .grid { row-gap: var(--s3); align-content: center; }
+  /* Título en dos renglones ("BUSCA LA PUERTA" / "AMARILLA.") y un poco más chico, para que todo quepa en una pantalla. */
+  .location__info .h2 { max-width: none; font-size: clamp(40px, 3.8vw, 56px); }
+  .location .grid .location__foto { display: none; }
+  .location__foto--pc { display: block; position: absolute; top: 0; left: 0; width: 44%; height: 100%; }
+  .location__foto--pc img { height: 100%; aspect-ratio: auto; object-position: 50% 0; border: 0; box-shadow: none; }
+  .location__tag { left: auto; right: var(--s3); bottom: var(--s3); font-size: 15px; padding: 8px 12px; }
+  .location__info { grid-column: 7 / span 6; grid-row: 1; align-self: end; gap: var(--s2); }
+  .location__media { grid-column: 7 / span 6; grid-row: 2; width: 100%; justify-self: stretch; align-self: start; }
+  .location .map { aspect-ratio: 5 / 2; border-width: 4px; box-shadow: 10px 10px 0 var(--negro); }
+  .location .branch { justify-content: flex-start; text-align: left; }
+}
