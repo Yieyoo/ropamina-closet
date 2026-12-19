@@ -903,8 +903,6 @@ html { hyphens: none; -webkit-hyphens: none; }
 /* Logo de WhatsApp: es un dibujo relleno (no de línea), así que anula el trazo de los demás íconos. */
 a svg.icono-wa, .btn svg.icono-wa, .red__icono svg.icono-wa { fill: currentColor; stroke: none; }
 
-/* Galería: en la foto de bolsas, el encuadre baja hacia la canasta de carteras (abajo a la derecha). */
-.moodboard img[src*="bolsas-mesa"] { object-position: 75% 92%; }
 
 /* =====================================================================
    Ubicación (rediseño con la foto real de la puerta)
