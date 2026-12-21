@@ -941,7 +941,8 @@ a svg.icono-wa, .btn svg.icono-wa, .red__icono svg.icono-wa { fill: currentColor
 
 /* PC: foto de la puerta a la izquierda, de orilla a orilla y a todo el alto; a la derecha el texto y el mapa. */
 @media (min-width: 980px) {
-  .location { position: relative; overflow: hidden; }
+  /* Flex (no grid) para centrar el contenido: así la foto absoluta se mide desde la orilla real de la sección, sin dejar franja arriba. */
+  .location { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
   .location .grid { row-gap: var(--s3); align-content: center; }
   /* Título en dos renglones ("BUSCA LA PUERTA" / "AMARILLA.") y un poco más chico, para que todo quepa en una pantalla. */
   .location__info .h2 { max-width: none; font-size: clamp(40px, 3.8vw, 56px); }
